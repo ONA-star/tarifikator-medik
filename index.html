@@ -164,14 +164,14 @@ svg { flex: none; }
 /* Крупный текст: панель шагов уходит вниз раньше, чтобы ничего не сжималось */
 @media (max-width: 1400px) { .big .hd nav { display: none; } .big .hd .in { justify-content: space-between; } }
 @media (max-width: 1400px) { .big .grid { grid-template-columns: minmax(0, 1fr); } .big .side { position: static; margin-top: 1rem; } }
-@media (max-width: 900px) { .hd .in { flex-wrap: wrap; gap: .2rem 1rem; padding-block: .6rem; } .ht { width: 100%; justify-content: space-between; gap: .3rem .8rem; flex-wrap: wrap; } .logo small { white-space: normal; } .s2 { grid-column: span 3; } .s3 { grid-column: span 6; } .mid { padding-top: 0; } .big .xs { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .hd .in { flex-wrap: wrap; gap: .2rem 1rem; padding-block: .6rem; } .ht { width: 100%; justify-content: space-between; gap: .3rem .8rem; flex-wrap: wrap; } .logo b, .logo small { white-space: normal; } .s2 { grid-column: span 3; } .s3 { grid-column: span 6; } .mid { padding-top: 0; } .big .xs { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 1180px) { .big .hd .in { flex-wrap: wrap; gap: .2rem 1rem; padding-block: .6rem; } .big .ht { width: 100%; justify-content: space-between; } }
 @media (max-width: 1100px) {
   .grid { grid-template-columns: minmax(0, 1fr); } .side { position: static; margin-top: 1rem; } .ft .in { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 680px) {
   .in { padding-inline: 1rem; } .ft .in { grid-template-columns: 1fr; }
-  .s2, .s3 { grid-column: span 6; } .mid { padding-top: 0; } .g3, .xs, .payc { grid-template-columns: minmax(0, 1fr); } h3 + .xs .xr:nth-child(2) { border-top-color: var(--line); } .card, .faq { padding-inline: 1.1rem; } h1 { font-size: 1.5rem; } .qrb .qr { max-width: 14rem; margin-inline: auto; } .doc { padding: 1.4rem 1.1rem; } .doc .to { margin-left: 25%; } .huge { font-size: 2rem; } .pay td:first-child { overflow-wrap: anywhere; } .payc { gap: 1.5rem; }
+  .s2, .s3 { grid-column: span 6; } .mid { padding-top: 0; } .g3, .xs, .payc { grid-template-columns: minmax(0, 1fr); } h3 + .xs .xr:nth-child(2) { border-top-color: var(--line); } .card, .faq { padding-inline: 1.1rem; } h1 { font-size: 1.5rem; } .qrb .qr { max-width: 14rem; margin-inline: auto; } .doc { padding: 1.4rem 1.1rem; } .doc .to { margin-left: 25%; } .huge { font-size: 2rem; } .pay td:first-child, .cmp { overflow-wrap: anywhere; } .payc { gap: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
 
