@@ -110,7 +110,7 @@ svg { flex: none; }
 .pay .sum td { font-weight: 700; border-top-color: var(--edge); } .pay .sum .m { font-weight: 700; }
 .tot > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .35rem 0; }
 .tot .net { display: block; padding-bottom: .7rem; } .tot .net dd { font-size: 2rem; line-height: 1.2; letter-spacing: -.01em; } .tot .net .m { font-weight: 700; }
-.tot dt { color: var(--mut); }
+.tot dt { color: var(--mut); } .tot dt small, .top span small { display: block; font-size: .85rem; line-height: 1.35; color: var(--mut); } .tot .net dt small { margin-bottom: .5rem; }
 
 /* Код и QR */
 .qr { background: #fff; line-height: 0; } .qr svg { width: 100%; height: auto; }
@@ -380,7 +380,7 @@ function calcPay(a) {
   cut(t('Медицинское страхование (ВОСМС), 2 %', 'Медициналық сақтандыру (МӘМС), 2 %'), vosms, 'vosms');
   cut(t('Подоходный налог (ИПН), 10 %', 'Жеке табыс салығы (ЖТС), 10 %'), ipn, 'ipn');
   cut(t('Профсоюз, 1 %', 'Кәсіподақ, 1 %'), union);
-  cut(t('Долг или аванс с прошлого месяца', 'Өткен айдан берешек немесе аванс'), debt);
+  cut(t('Долг, аванс, исполнительный лист', 'Берешек, аванс, атқару парағы'), debt);
   const ded = Math.round((opv + vosms + ipn + union) * 100) / 100;
   return { reg: P.reg, step, coeff, mult, base, rate, normDays, worked, gross, ded, debt, net: Math.max(0, Math.round((gross - ded - debt) * 100) / 100), lines: L };
 }
@@ -719,7 +719,9 @@ const steps = cur => {
   const name = s => t(s[1], s[2]);
   return `<ol class="steps">${STEPS.map((s, i) => `<li class="${i === at ? 'now' : done[i] ? 'done' : ''}"${i === at ? ' aria-current="step"' : ''}><i aria-hidden="true">${done[i] && i !== at ? ico(IC.ok, 18) : ''}</i>${can[i] && i !== at ? link(name(s), `data-go="${s[0]}"`) : `<span>${name(s)}</span>`}</li>`).join('')}</ol>`;
 };
-const totals = r => `<dl class="tot"><div class="net"><dt>${t('К выплате на руки', 'Қолға берілетіні')}</dt><dd>${M('net', r.net)}</dd></div><div><dt>${t('Начислено', 'Есептелді')}</dt><dd>${M('gross', r.gross)}</dd></div><div><dt>${t('Удержано', 'Ұсталды')}</dt><dd>${M('ded', r.ded + r.debt, 1)}</dd></div></dl>`;
+const inSlip = (ru, kk) => ({ toString: () => t(ru, kk) });
+const NET_IN = inSlip('После налогов. В листке «Всего выплат»', 'Салықтан кейін. Парақта «Барлығы төленді»'), GROSS_IN = inSlip('До налогов. В листке «Всего начислено»', 'Салыққа дейін. Парақта «Барлығы есептелді»');
+const totals = r => `<dl class="tot"><div class="net"><dt>${t('К выплате на руки', 'Қолға берілетіні')}<small>${NET_IN}</small></dt><dd>${M('net', r.net)}</dd></div><div><dt>${t('Начислено', 'Есептелді')}<small>${GROSS_IN}</small></dt><dd>${M('gross', r.gross)}</dd></div><div><dt>${t('Удержано', 'Ұсталды')}</dt><dd>${M('ded', r.ded + r.debt, 1)}</dd></div></dl>`;
 
 function side(cur) {
   const r = result(), m = missing();
@@ -748,7 +750,7 @@ const viewForm = () => { const P = POS[A.pos] || {}; return `<div class="ttl"><h
   <section class="card"><h2>${t('Доплаты', 'Қосымша ақылар')}</h2>${P.psn ? `<p class="lead">${t(`Доплата за психоэмоциональную нагрузку положена по вашей должности, она уже в расчёте.`, `Психоэмоционалдық жүктеме үшін қосымша ақы сіздің лауазымыңызға тиесілі, ол есепте бар.`)}</p>` : ''}<div class="g6">
     ${fsel('harm', t('Выберите, если работаете в таком кабинете', 'Осындай кабинетте жұмыс істесеңіз, таңдаңыз'), 's6')}${fld('nightHours', t('Ночные часы с 22 до 6, за месяц', 'Түнгі сағаттар, 22-ден 6-ға дейін, айына'), num('nightHours'), '', 's3')}${fld('holHours', t('Выходные, праздничные, сверхурочные часы', 'Демалыс, мереке, үстеме сағаттар'), num('holHours'), '', 's3')}</div>
     <h3>${t('Отметьте, что ещё относится к вам', 'Өзіңізге қатысты басқаларын белгілеңіз')}</h3><div class="xs">${Object.keys(X).filter(k => !X[k][2] || X[k][2](P)).map(xrow).join('')}</div></section>
-  <section class="card"><h2>${t('Удержания', 'Ұсталымдар')}</h2><div class="g6">${fsel('tax', A.tax === 'no' ? t('Удерживают ОПВ, ВОСМС и ИПН', 'МЗЖ, МӘМС және ЖТС ұсталады') : t('ОПВ и ВОСМС не удерживают', 'МЗЖ мен МӘМС ұсталмайды'), 's3')}${fld('debt', t('Долг или аванс с прошлого месяца', 'Өткен айдан берешек немесе аванс'), money('debt'), '', 's3')}</div>
+  <section class="card"><h2>${t('Удержания', 'Ұсталымдар')}</h2><div class="g6">${fsel('tax', A.tax === 'no' ? t('Удерживают ОПВ, ВОСМС и ИПН', 'МЗЖ, МӘМС және ЖТС ұсталады') : t('ОПВ и ВОСМС не удерживают', 'МЗЖ мен МӘМС ұсталмайды'), 's3')}${fld('debt', t('Долг, аванс, исполнительный лист', 'Берешек, аванс, атқару парағы'), money('debt'), t('Сумма из листка, без налогов и взносов', 'Парақтағы сома, салықтар мен жарналарсыз'), 's3')}</div>
     <div class="xs"><div class="xr">${chk('deduct', t('Есть заявление на налоговый вычет', 'Салық шегеріміне өтініш бар'), t('30 МРП, по основному месту работы', '30 АЕК, негізгі жұмыс орны бойынша'))}</div><div class="xr">${chk('union', t('Состою в профсоюзе', 'Кәсіподақ мүшесімін'), t('Удерживают 1 %', '1 % ұсталады'))}</div></div>
     <details class="adv" id="adv"><summary>${t('Настройки как в 1С', '1С-тегідей баптаулар')}</summary><div class="g6">${fld('normDays', t('Рабочих дней в месяце', 'Айдағы жұмыс күндері'), num('normDays'), t('По календарю пятидневки', 'Бес күндік күнтізбе бойынша'), 's3')}${fsel('weekH', t('Нужна для цены часа: ночные, праздничные', 'Сағат бағасы үшін керек: түнгі, мереке'), 's3')}</div>${chk('round1c', t('Округлять каждую строку до 1 ₸', 'Әр жолды 1 ₸-ге дейін дөңгелектеу'))}</details></section>
   <section class="card">${chk('vac', t('Рассчитать отпускные и пособие на оздоровление', 'Демалыс ақысы мен сауықтыру жәрдемақысын есептеу'), t('Медикам положено ещё 12 дней отпуска за вредность', 'Медиктерге зияндылық үшін қосымша 12 күн демалыс тиесілі'))}${A.vac ? vacForm() : ''}</section>`; };
@@ -797,6 +799,7 @@ const reportUrl = ok => {
 };
 const reportCard = () => `<section class="card"><h2>${t('Сошлось с вашим листком?', 'Парағыңызбен сәйкес келді ме?')}</h2><p class="lead">${t('Впишите выше сумму «Всего начислено» из листка и нажмите кнопку. Откроется WhatsApp с готовым сообщением: в нём ваши ответы и суммы, без имени и больницы. Перед отправкой его можно поправить.', 'Жоғарыда парақтағы «Барлығы есептелді» сомасын жазып, түймені басыңыз. Дайын хабарламасы бар WhatsApp ашылады: онда жауаптарыңыз бен сомалар бар, аты-жөніңіз бен жұмыс орныңыз жоқ. Жіберер алдында түзетуге болады.')}</p><div class="btns">${ext(t('Всё сошлось', 'Бәрі сәйкес'), reportUrl(true), 'btn')}${ext(t('Есть ошибка', 'Қате бар'), reportUrl(false), 'btn alt')}</div></section>`;
 const resultHead = () => t(`Расчёт зарплаты за ${monthOf()}`, `${cap(monthOf())} үшін жалақы есебі`);
+const twoRows = r => `<dl class="tot two"><div><dt>${t('Начислено', 'Есептелді')}<small>${GROSS_IN}</small></dt><dd>${M('gross', r.gross)}</dd></div><div><dt>${t('Удержано', 'Ұсталды')}</dt><dd>${M('ded', r.ded + r.debt, 1)}</dd></div></dl>`;
 // С января 2027 года участковой службе добавляют доплату за непрерывный стаж. Итоги бесплатны, как и сумма на руки
 function janCard() {
   const j = janOf(A); if (!j) return '';
@@ -804,12 +807,12 @@ function janCard() {
   return `<section class="card" id="jan"><h2>${t('Сколько будет с января 2027 года', '2027 жылғы қаңтардан бастап қанша болады')}</h2><dl class="tot"><div><dt>${t('На руки сейчас, за полный месяц', 'Қазір қолға, толық айға')}</dt><dd>${M('jnow', j.now.net)}</dd></div><div><dt>${t('На руки с января 2027 года', '2027 жылғы қаңтардан бастап қолға')}</dt><dd>${M('jnew', j.next.net)}</dd></div><div><dt>${t('Прибавка', 'Қосылатыны')}</dt><dd>${M('jdiff', j.diff)}</dd></div></dl>
     <p class="h">${nbsp(t(`Доплата за непрерывный стаж в участковой службе: ${p} % оклада. О подписании постановления Правительство сообщило 24 декабря 2026 года, официальный текст ещё не опубликован, условия могут уточниться.`, `Учаскелік қызметтегі үзіліссіз өтіл үшін қосымша ақы: айлықақының ${p} %-ы. Қаулыға қол қойылғанын Үкімет 2026 жылғы 24 желтоқсанда хабарлады, ресми мәтін әлі жарияланған жоқ, шарттары нақтылануы мүмкін.`))}</p></section>`;
 }
-const netRow = r => `<div class="top"><span>${t('К выплате на руки', 'Қолға берілетіні')}</span><b class="huge">${M('net', r.net)}</b></div>`;
+const netRow = r => `<div class="top"><span>${t('К выплате на руки', 'Қолға берілетіні')}<small>${NET_IN}</small></span><b class="huge">${M('net', r.net)}</b></div>`;
 
 function viewResult() {
   const r = result(), v = A.vac && calcVac(A, r);
   return `<div class="ttl"><h1>${resultHead()}</h1><p>${t('Сравните каждую строку со своим расчётным листом.', 'Әр жолды өз есеп парағыңызбен салыстырыңыз.')}</p></div>
-  <section class="card">${netRow(r)}${slipBox(r)}${payTable(r)}
+  <section class="card">${netRow(r)}${twoRows(r)}${slipBox(r)}${payTable(r)}
     <p class="h base">${t('Оклад за ставку:', 'Бір мөлшерлеме айлықақысы:')} ${fmt(BDO)} × ${ru(r.coeff.toFixed(2))} × ${ru(r.mult.toFixed(2))}${A.place === 'rural' ? ' × 1,25' : ''} = ${M('base', r.base)}. ${t(`Звено ${r.reg}-${r.step}, отработано ${ru(r.worked)} из ${ru(r.normDays)} дней.`, `${r.reg}-${r.step} буыны, ${ru(r.normDays)} күннің ${ru(r.worked)} күні жұмыс істелді.`)}</p>
     <div class="btns">${docBtns('slip')}</div></section>
   ${reportCard()}
