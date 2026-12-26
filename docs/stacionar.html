@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="Расчёт зарплаты врачей, медсестёр и провизоров больниц Казахстана по ПП РК № 1193: оклад, доплаты с основанием, налоги и сумма на руки. Сверка с расчётным листком." />
+<meta name="theme-color" content="#ffffff" />
+<meta name="format-detection" content="telephone=no" />
+<title>Тарификатор медика — зарплата в больнице</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230b6f68'/%3E%3Cpath d='M20 10v20M10 20h20' fill='none' stroke='%23fff' stroke-width='6'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" />
+<style>
+:root { --bg: #eff2f5; --sf: #fff; --ink: #14181f; --mut: #566270; --line: #dde3e9; --edge: #8a96a3; --pri: #0b6f68; --pri2: #085650; --tint: #e3f3f1; --ok: #1a7a48; --bad: #c0281f; --r: 8px; --R: 14px; --fh: 3.1rem; font-family: "Golos Text", "Segoe UI", Arial, sans-serif; font-size: 17px; }
+.big { font-size: 19.5px; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.45; -webkit-text-size-adjust: 100%; }
+button, input, select { font: inherit; color: inherit; }
+h1, h2, h3, p, dl, dd, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+button { cursor: pointer; }
+.in { width: 100%; max-width: 74rem; margin: 0 auto; padding-inline: 1.4rem; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--pri); outline-offset: 2px; }
+a { color: var(--pri); text-underline-offset: .18em; }
+svg { flex: none; }
+
+/* Кнопки */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; padding: .55rem 1.3rem; border: 1px solid var(--pri); border-radius: var(--r); background: var(--pri); color: #fff; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; }
+.btn:hover { background: var(--pri2); border-color: var(--pri2); }
+.btn.alt { background: var(--sf); color: var(--pri); border-color: var(--edge); }
+.btn.alt:hover { background: var(--tint); border-color: var(--pri); }
+.btn.wide { width: 100%; }
+.btn.sm { min-height: 2.5rem; padding: .35rem 1rem; }
+.lnk { background: none; border: 0; padding: .3rem 0; color: var(--pri); text-decoration: underline; text-underline-offset: .18em; text-align: left; }
+.lnk:hover, a:hover { text-decoration-thickness: 2px; }
+.btns { display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center; margin-top: 1.2rem; }
+
+/* Шапка */
+.hd { background: #fff; border-bottom: 1px solid var(--line); }
+.hd .in { display: flex; align-items: center; gap: 1.6rem; min-height: 4.5rem; }
+.logo { display: flex; align-items: center; gap: .75rem; background: none; border: 0; padding: .3rem 0; text-align: left; line-height: 1.2; }
+.logo b { display: block; font-size: 1.12rem; font-weight: 700; white-space: nowrap; }
+.logo small { display: block; font-size: .8rem; color: var(--mut); white-space: nowrap; }
+.mark { width: 2.5rem; height: 2.5rem; } .mark rect { fill: var(--pri); }
+.hd nav { display: flex; gap: 1.3rem; margin-right: auto; }
+.hd nav .lnk { color: var(--ink); text-decoration: none; white-space: nowrap; padding: .6rem 0; }
+.hd nav .lnk:hover { color: var(--pri); text-decoration: underline; }
+.ht { display: flex; align-items: center; gap: 1rem; }
+.aa { background: none; border: 0; padding: .6rem 0; white-space: nowrap; display: flex; align-items: center; gap: .35rem; }
+.aa span { font-weight: 700; font-size: 1.1em; }
+.aa[aria-pressed="true"] { color: var(--pri); text-decoration: underline; text-underline-offset: .25em; }
+.lang { display: flex; }
+.lang button { background: none; border: 0; padding: .6rem .4rem; color: var(--mut); }
+.lang button[aria-pressed="true"] { color: var(--ink); font-weight: 700; }
+.open.wait { color: var(--mut); font-weight: 400; }
+.open { display: inline-flex; align-items: center; gap: .35rem; color: var(--ok); font-weight: 600; white-space: nowrap; }
+
+/* Поликлиника или больница: две страницы */
+.sw { display: inline-flex; flex-wrap: wrap; margin-top: 1rem; border: 1px solid var(--edge); border-radius: var(--r); overflow: hidden; background: var(--sf); }
+.sw a, .sw b { display: flex; align-items: center; min-height: 2.75rem; padding: .3rem 1.15rem; font-weight: 600; }
+.sw b { background: var(--pri); color: #fff; } .sw a:hover { background: var(--tint); } .sw a:focus-visible { outline-offset: -3px; }
+
+/* Поля */
+.g6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.05rem 1.1rem; }
+.s2 { grid-column: span 2; } .s3 { grid-column: span 3; } .s6 { grid-column: span 6; }
+.g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.05rem 1.1rem; }
+.f { min-width: 0; }
+.f > label, .code > label { display: block; font-weight: 600; margin-bottom: .35rem; line-height: 1.3; }
+.h:empty { display: none; }
+.h { font-size: .88rem; color: var(--mut); margin-top: .35rem; line-height: 1.35; }
+.bad { color: var(--bad); font-weight: 600; }
+.sel { position: relative; display: block; }
+.sel select { appearance: none; -webkit-appearance: none; width: 100%; height: var(--fh); padding: 0 2.1rem 0 .8rem; border: 1px solid var(--edge); border-radius: var(--r); background: var(--sf); text-overflow: ellipsis; cursor: pointer; }
+.sel::after { content: ""; position: absolute; right: .95rem; top: 50%; width: .5rem; height: .5rem; border: solid var(--ink); border-width: 0 2px 2px 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.txt { width: 100%; height: var(--fh); padding: 0 .85rem; border: 1px solid var(--edge); border-radius: var(--r); background: var(--sf); }
+.txt::placeholder, .num input::placeholder { color: #6d7985; opacity: 1; }
+.num { display: flex; height: var(--fh); border: 1px solid var(--edge); border-radius: var(--r); background: var(--sf); overflow: hidden; }
+.num button { flex: none; width: 2.9rem; border: 0; background: var(--tint); font-size: 1.35rem; line-height: 1; color: var(--pri); }
+.num button:hover { background: var(--pri); color: #fff; }
+.num input { flex: 1; width: 100%; min-width: 0; border: 0; background: none; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.num.tg input { text-align: right; padding: 0 .3rem 0 .85rem; } .num i { font-style: normal; align-self: center; padding-right: .85rem; color: var(--mut); }
+.sel select:hover, .txt:hover, .num:hover { border-color: var(--pri); }
+.sel select:focus, .txt:focus { outline: 3px solid var(--pri); outline-offset: 0; border-color: var(--pri); }
+.num:focus-within { outline: 3px solid var(--pri); border-color: var(--pri); } .num :focus-visible { outline: none; } .num button:focus-visible { background: var(--pri); color: #fff; }
+.err select, .err .num, .err .txt { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+.mid { align-self: start; padding-top: 1.55rem; }
+.auto { height: var(--fh); display: flex; align-items: center; color: var(--mut); }
+.f .h .lnk { padding: .25rem 0; }
+.chk { display: flex; gap: .75rem; align-items: flex-start; padding: .55rem 0; cursor: pointer; line-height: 1.3; }
+.chk input { position: absolute; opacity: 0; width: 1.5rem; height: 1.5rem; }
+.bx { flex: none; width: 1.5rem; height: 1.5rem; border: 1.5px solid var(--edge); border-radius: 4px; background: var(--sf); position: relative; }
+.chk:hover .bx { border-color: var(--pri); }
+.chk input:checked + .bx { background: var(--pri); border-color: var(--pri); }
+.chk input:checked + .bx::after { content: ""; position: absolute; left: .46rem; top: .16rem; width: .42rem; height: .78rem; border: solid #fff; border-width: 0 .17rem .17rem 0; transform: rotate(45deg); }
+.chk input:focus-visible + .bx { outline: 3px solid var(--pri); outline-offset: 2px; }
+.ct { display: block; padding-top: .08rem; } .cs { display: block; font-size: .88rem; color: var(--mut); margin-top: .1rem; }
+.adv summary, .faq summary { cursor: pointer; }
+.adv { margin-top: .6rem; } .adv summary { color: var(--pri); padding: .5rem 0; width: fit-content; } .adv[open] summary { margin-bottom: .6rem; }
+
+/* Суммы */
+.m { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+.chg { animation: chg 1.4s ease-out; border-radius: 3px; }
+@keyframes chg { 0%, 35% { background: #ffe9a8; box-shadow: 0 0 0 .25rem #ffe9a8; } 100% { background: transparent; box-shadow: 0 0 0 .25rem transparent; } }
+.pay { width: 100%; border-collapse: collapse; }
+.pay th { text-align: left; font-weight: 600; color: var(--mut); padding: 1.1rem 0 .4rem; font-size: .92rem; }
+.pay td { padding: .62rem 0; border-top: 1px solid var(--line); }
+.pay th:last-child, .pay td:last-child { text-align: right; padding-left: 1rem; }
+.pay .sum td { font-weight: 700; border-top-color: var(--edge); } .pay .sum .m { font-weight: 700; }
+.tot > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .35rem 0; }
+.tot .net { display: block; padding-bottom: .7rem; } .tot .net dd { font-size: 2rem; line-height: 1.2; letter-spacing: -.01em; } .tot .net .m { font-weight: 700; }
+.tot dt { color: var(--mut); }
+
+/* Код и QR */
+.qr { background: #fff; line-height: 0; } .qr svg { width: 100%; height: auto; }
+.code > div { display: flex; gap: .6rem; } .code .txt { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: .03em; } .code .btn { min-height: var(--fh); }
+
+/* Заявление */
+.doc { font: 400 1.02rem/1.5 "Times New Roman", Times, serif; color: #000; background: #fff; border: 1px solid #b9c2ca; padding: 2.6rem 2.8rem; overflow-wrap: anywhere; }
+.doc .to { margin-left: 45%; } .doc table { width: 100%; border-collapse: collapse; } .doc h3 { text-align: center; font-size: 1.05rem; margin: 1.8rem 0 1rem; } .doc .p { text-indent: 2.2rem; margin: .55rem 0; } .doc .li { margin: .2rem 0 .2rem 2.2rem; text-indent: -.9rem; } .doc .sg { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 2rem; margin-top: 2rem; }
+.lead { max-width: 44rem; color: var(--mut); margin-bottom: 1.2rem; }
+
+/* Вопросы и подвал */
+.faq details { border-top: 1px solid var(--line); } .faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { padding: .95rem 2.2rem .95rem 0; font-weight: 600; list-style: none; position: relative; } .faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; position: absolute; right: .5rem; top: 1.35rem; width: .55rem; height: .55rem; border: solid var(--mut); border-width: 0 2px 2px 0; transform: rotate(45deg); } .faq [open] summary::after { transform: translateY(.25rem) rotate(225deg); }
+.faq summary:hover { color: var(--pri); } .faq p { max-width: 46rem; padding: 0 0 1.1rem; }
+.ft { border-top: 1px solid var(--line); background: #fff; font-size: .92rem; margin-top: 3.5rem; }
+.ft .in { display: grid; grid-template-columns: 1.2fr 1.3fr 1fr 1.1fr; gap: 1.5rem 2rem; padding-block: 2rem 2.4rem; } .ft p { color: var(--mut); margin-top: .3rem; } .ft .lg { display: grid; justify-items: start; align-content: start; }
+
+/* Карточки и шаги */
+.ttl { padding: 2rem 0 1.5rem; max-width: 50rem; } h1 { font-size: 1.85rem; line-height: 1.2; font-weight: 700; letter-spacing: -.012em; text-wrap: balance; } .ttl p { margin-top: .6rem; color: var(--mut); max-width: 44rem; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 20.5rem; gap: 0 1.4rem; align-items: start; }
+.col { display: grid; gap: 1rem; min-width: 0; } .col .ttl { padding-bottom: .5rem; }
+.side { position: sticky; top: 1rem; margin-top: 2.1rem; }
+.card { background: var(--sf); border-radius: var(--R); padding: 1.5rem 1.6rem 1.6rem; min-width: 0; }
+.card h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 1.1rem; line-height: 1.25; } .card h3 { font-size: 1.05rem; font-weight: 600; margin: 1.1rem 0 .3rem; }
+.card > .chk { margin-top: .8rem; } .card > .chk:only-child, .card > .chk:first-child { margin-top: -.35rem; margin-bottom: -.35rem; } .card > .chk + .g3, .card > .chk + .g6 { margin-top: 1rem; }
+.xs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.6rem; }
+.xr { border-top: 1px solid var(--line); padding: .25rem 0; min-width: 0; } .card .g6 + .xs { margin-top: 1.1rem; } h3 + .xs .xr:nth-child(-n+2) { border-top-color: transparent; }
+.more { padding: .1rem 0 .7rem 2.25rem; } .ml { display: block; font-size: .88rem; color: var(--mut); margin-bottom: .3rem; }
+.steps { margin-bottom: 1.2rem; } .steps li { display: flex; align-items: center; gap: .75rem; min-height: 2.7rem; position: relative; color: var(--mut); line-height: 1.25; }
+.steps i { flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 2px solid #aab4be; background: var(--sf); display: grid; place-items: center; color: #fff; z-index: 1; }
+.steps li + li::before { content: ""; position: absolute; left: calc(.85rem - 1px); bottom: calc(50% + .85rem); width: 2px; height: calc(2.7rem - 1.7rem); background: #c9d1d8; }
+.steps .now { color: var(--ink); font-weight: 600; } .steps .now i { border-color: var(--pri); } .steps .now i::after { content: ""; width: .75rem; height: .75rem; border-radius: 50%; background: var(--pri); }
+.steps .done i { background: var(--pri); border-color: var(--pri); } .steps .done + li::before { background: var(--pri); }
+.info { border-top: 1px solid var(--line); padding: .9rem 0 1.1rem; } .info > div { display: flex; justify-content: space-between; gap: 1rem; padding: .2rem 0; } .info dt { color: var(--mut); } .info dd { font-weight: 600; }
+.side .tot { border-top: 1px solid var(--line); padding: .9rem 0 1rem; }
+.side > .card > .lnk { display: block; width: 100%; text-align: center; margin-top: .7rem; }
+.left { font-size: .92rem; color: var(--mut); margin-bottom: .9rem; }
+.payc { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2.2rem; } .qrb { text-align: center; } .qrb .qr { border: 1px solid var(--line); border-radius: var(--R); padding: .8rem; margin-bottom: .8rem; } .qrb b { display: block; font-size: 1.7rem; line-height: 1.2; } .qrb span { color: var(--mut); }
+.how { counter-reset: n; } .how li { counter-increment: n; position: relative; padding: 0 0 1.5rem 2.9rem; } .how li:last-child { padding-bottom: 0; } .how li::before { content: counter(n); position: absolute; left: 0; top: -.1rem; width: 1.95rem; height: 1.95rem; border-radius: 50%; background: var(--pri); color: #fff; font-weight: 600; display: grid; place-items: center; z-index: 1; } .how li:not(:last-child)::after { content: ""; position: absolute; left: calc(.975rem - 1px); top: 1.8rem; bottom: .1rem; width: 2px; background: #c9d1d8; }
+.how h3 { margin: 0 0 .3rem; } .how .code { margin-top: .5rem; max-width: 26rem; } .how .code > label { white-space: nowrap; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.get li { display: flex; gap: .9rem; padding: .7rem 0; border-top: 1px solid var(--line); } .get li:first-child { border-top: 0; padding-top: 0; } .get svg { color: var(--pri); margin-top: .1rem; } .get b { display: block; font-weight: 600; } .get span { color: var(--mut); } .get b { color: var(--ink); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; flex-wrap: wrap; } .top span:first-child { color: var(--mut); } .huge { display: block; font-size: 2.5rem; line-height: 1.15; letter-spacing: -.02em; } .huge .m { font-weight: 700; color: var(--ink) !important; }
+.card .doc { margin-top: 1.5rem; } .card .doc h3 { margin: 1.8rem 0 1rem; font-weight: 700; } .base { margin-top: .9rem; } .adv p { max-width: 46rem; color: var(--mut); margin-bottom: .7rem; } .adv .f p { margin-bottom: 0; }
+.faq { background: var(--sf); border-radius: var(--R); padding: 1.5rem 1.6rem .6rem; margin-top: 1rem; } .faq h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: .6rem; } .faq details:last-child { border-bottom: 0; }
+
+/* ===== Телефон и планшет ===== */
+@media (max-width: 1180px) { .hd nav { display: none; } .hd .in { justify-content: space-between; } }
+/* Крупный текст: панель шагов уходит вниз раньше, чтобы ничего не сжималось */
+@media (max-width: 1400px) { .big .hd nav { display: none; } .big .hd .in { justify-content: space-between; } }
+@media (max-width: 1400px) { .big .grid { grid-template-columns: minmax(0, 1fr); } .big .side { position: static; margin-top: 1rem; } }
+@media (max-width: 900px) { .hd .in { flex-wrap: wrap; gap: .2rem 1rem; padding-block: .6rem; } .ht { width: 100%; justify-content: space-between; gap: .3rem .8rem; flex-wrap: wrap; } .logo b, .logo small { white-space: normal; } .s2 { grid-column: span 3; } .s3 { grid-column: span 6; } .mid { padding-top: 0; } .big .xs { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1180px) { .big .hd .in { flex-wrap: wrap; gap: .2rem 1rem; padding-block: .6rem; } .big .ht { width: 100%; justify-content: space-between; } }
+@media (max-width: 1100px) {
+  .grid { grid-template-columns: minmax(0, 1fr); } .side { position: static; margin-top: 1rem; } .ft .in { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 680px) {
+  .in { padding-inline: 1rem; } .ft .in { grid-template-columns: 1fr; }
+  .s2, .s3 { grid-column: span 6; } .mid { padding-top: 0; } .g3, .xs, .payc { grid-template-columns: minmax(0, 1fr); } h3 + .xs .xr:nth-child(2) { border-top-color: var(--line); } .card, .faq { padding-inline: 1.1rem; } h1 { font-size: 1.5rem; } .qrb .qr { max-width: 14rem; margin-inline: auto; } .doc { padding: 1.4rem 1.1rem; } .doc .to { margin-left: 25%; } .huge { font-size: 2rem; } .pay td:first-child, .cmp { overflow-wrap: anywhere; } .payc { gap: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+
+/* Сообщение внизу экрана */
+#toast { position: fixed; left: 50%; bottom: 1.4rem; transform: translate(-50%, 1rem); max-width: min(92vw, 34rem); background: #14181f; color: #fff; padding: .8rem 1.2rem; border-radius: 8px; opacity: 0; visibility: hidden; transition: opacity .18s, transform .18s, visibility .18s; z-index: 20; display: flex; align-items: center; gap: 1.1rem; } #toast.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+#toast button { background: none; border: 0; padding: .2rem 0; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+#toast button:focus-visible { outline-color: #fff; }
+
+/* Сверка с листком и предложение разбора */
+.tot.two { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: .6rem; }
+.slip { border-top: 1px solid var(--line); margin-top: .8rem; padding-top: 1.1rem; display: grid; gap: .9rem; } .slip .f { max-width: 22rem; }
+.cmp { background: #fff4cc; border-radius: var(--r); padding: .85rem 1.1rem; } .cmp.ok { background: #e3f4ea; color: var(--ok); } .cmp b { font-weight: 600; } .cmp p { margin-top: .4rem; }
+.why { list-style: disc; padding-left: 1.2rem; margin-top: .4rem; } .why li + li { margin-top: .3rem; }
+.offer { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .3rem 1.5rem; margin-bottom: .9rem; } .offer h2 { margin: 0; } .offer b { font-size: 1.35rem; font-weight: 700; white-space: nowrap; }
+.lk { color: var(--mut); } .lk svg { vertical-align: -.2em; } .pay.locked { margin-bottom: 1.4rem; } .pay.locked tr:first-child td { border-top: 0; }
+.law { display: block; font-size: .82rem; color: var(--mut); margin-top: .1rem; }
+
+/* Оплата через бота WhatsApp: QR-код и кнопка видны всегда, на любом устройстве */
+.qrb .qr svg { display: block; width: 100%; height: auto; } .qr-wait { aspect-ratio: 1; display: grid; place-items: center; color: var(--mut); font-size: .92rem; }
+.btn.wa { margin-top: .7rem; gap: .5rem; } .reqno { font-size: 1.05em; letter-spacing: .04em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.botst { display: flex; gap: .8rem; align-items: flex-start; flex-wrap: wrap; margin-top: 1.6rem; padding: .85rem 1.1rem; border-radius: var(--r); background: var(--tint); }
+.botst p { flex: 1 1 16rem; margin: 0; } .botst.review { background: #fff4cc; } .botst.rejected { background: #fdecea; }
+.ttl + .botst { margin: 0 0 1rem; }
+.botst .dot { flex: none; width: .65rem; height: .65rem; border-radius: 50%; background: var(--pri); margin-top: .5rem; animation: botdot 1.6s ease-in-out infinite; }
+.botst.review .dot { background: #8a6d00; } .botst.rejected .dot { background: var(--bad); animation: none; }
+@keyframes botdot { 50% { opacity: .25; } }
+#havecode .code { margin: .8rem 0 .4rem; max-width: 26rem; } #havecode .code > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .help { margin-top: .9rem; }
+
+/* Телефон: вместо QR-кода кнопка, ведь его нечем сканировать */
+.how p + p, .how p + .btn { margin-top: .5rem; } .onp { display: none; }
+@media (max-width: 680px) { .onq, .qrb .qr { display: none; } p.onp { display: block; } .btn.onp { display: flex; } .botq .qr { display: block; } }
+
+@media print { .hd, .side, .faq, .ft, .btns, .ttl p, .lead, .card .g3, #toast { display: none !important; } body { background: #fff; } .card { padding: 0; } .grid { display: block; } }
+.tst { background: #fff4cc; } .tst p { margin: 0; padding: .55rem 1rem; text-align: center; } @media print { .tst { display: none; } }
+</style>
+<meta name="robots" content="noindex, nofollow" />
+</head>
+<body>
+<div id="app"><noscript><p>Для расчёта включите JavaScript в браузере.</p></noscript></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// =========================================================================
+// ЯЗЫК. Каждая надпись записана сразу на двух языках: t('по-русски', 'қазақша')
+// =========================================================================
+var TRF_LANG = 'ru';
+const t = (ru, kk) => TRF_LANG === 'kk' ? kk : ru;
+const trfT = t;
+const PAY_LINKS = { wa: 'https://wa.me/77074059855' };
+
+// =========================================================================
+// ПРОВЕРОЧНАЯ КОПИЯ: всё открыто, на сервер ничего не отправляется. Ответы хранятся только в браузере
+// =========================================================================
+function trfStore(k, v) {
+  try {
+    if (v === undefined) return localStorage.getItem(k);
+    if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v);
+  } catch (e) { return null; }
+  return null;
+}
+
+// =========================================================================
+// РАСЧЁТ. ПП РК № 1193, прил. 1, 2, 5, 18, 21; для КГП на ПХВ — приказ № ҚР ДСМ-213/2020, который берёт те же коэффициенты.
+// На входе ответы медика, на выходе числа; со страницей этот код не работает.
+// Больницы (стационары). Формула та же, что на странице поликлиник: там она сошлась с суммами Минздрава.
+// =========================================================================
+const BDO = 17697;   // Базовый должностной оклад, на 2027 год не менялся
+// Месячный расчётный показатель и минимальная зарплата по году расчёта (законы о республиканском бюджете)
+const NORMS = { 2026: { MRP: 4325, MZP: 85000 }, 2027: { MRP: 4693, MZP: 110000 } };
+// Для года, которого нет в таблице, берётся ближайший известный
+const normsOf = month => { const ys = Object.keys(NORMS).map(Number), y = parseInt(month, 10) || ys[0]; return NORMS[Math.min(ys[ys.length - 1], Math.max(ys[0], y))]; };
+
+// Коэффициенты ПП РК № 1193, прил. 2, блок В, сфера «Здравоохранение». Ступени: 1 — высшая категория, 2 — первая, 3 — вторая, 4 — без категории.
+// B2 — врачи, B3 — медсёстры расширенной практики и провизоры (высшее образование), B4 — средний медперсонал (реестр, приказ № 1043).
+const YEARS = [0, 1, 2, 3, 5, 7, 10, 13, 16, 20, 25];
+const row = s => s.split(' ').reduce((o, v, i) => { o[YEARS[i]] = Number(v); return o; }, {});
+const COEFF = {
+  B2: {
+    1: row('5.26 5.32 5.39 5.46 5.53 5.60 5.67 5.75 5.83 5.91 5.99'),
+    2: row('4.78 4.85 4.92 4.99 5.06 5.14 5.21 5.29 5.38 5.46 5.54'),
+    3: row('4.66 4.74 4.81 4.89 4.96 5.04 5.11 5.20 5.29 5.38 5.46'),
+    4: row('4.13 4.17 4.21 4.26 4.30 4.35 4.40 4.51 4.61 4.70 4.77')
+  },
+  B3: {
+    1: row('4.90 4.96 5.01 5.07 5.14 5.21 5.28 5.35 5.42 5.49 5.55'),
+    2: row('4.22 4.28 4.34 4.39 4.46 4.53 4.60 4.67 4.74 4.81 4.88'),
+    3: row('4.10 4.16 4.22 4.28 4.36 4.43 4.50 4.57 4.64 4.72 4.79'),
+    4: row('3.52 3.58 3.64 3.71 3.78 3.85 3.94 4.00 4.06 4.12 4.19')
+  },
+  B4: {
+    1: row('3.96 4.01 4.06 4.10 4.16 4.22 4.28 4.34 4.40 4.46 4.53'),
+    2: row('3.75 3.81 3.88 3.94 3.99 4.06 4.12 4.19 4.26 4.34 4.41'),
+    3: row('3.69 3.76 3.80 3.86 3.92 3.98 4.04 4.10 4.16 4.22 4.29'),
+    4: row('3.32 3.36 3.41 3.45 3.49 3.53 3.57 3.61 3.65 3.69 3.73')
+  }
+};
+// Поправочный коэффициент к окладу с 01.09.2023
+const MULT = { B2: 3.42, B3: 2.34, B4: 2.34 };
+const CAT_STEP = { '0': 4, '2': 3, '1': 2, h: 1 };
+// reg — звено (реестр, приказ № 1043); g — группа в списке; psn — доплата за психоэмоциональную нагрузку в долях БДО (прил. 5, п. 5, пп. 2, 5);
+// vs — та же доплата в отделениях высокоспециализированной помощи (пп. 1); nurse — бывает «Старшая» и «Главная»; mid — средний медперсонал;
+// harm — вредность, которая подставляется вместе с должностью; lv — дни отпуска за вредность, wk — часов в неделю (приказ № 1053)
+const POS = {
+  ter: { g: 0, reg: 'B2' }, spec: { g: 0, reg: 'B2' }, clin: { g: 0, reg: 'B2' }, er: { g: 0, reg: 'B2' },
+  surg: { g: 0, reg: 'B2', psn: 1.5 }, trav: { g: 0, reg: 'B2', psn: 1.5 }, akgin: { g: 0, reg: 'B2', psn: 1.5 }, neon: { g: 0, reg: 'B2', psn: 1.5 },
+  anest: { g: 0, reg: 'B2', psn: 1.5, harm: 'icu', lv: 18 }, endo: { g: 0, reg: 'B2', psn: 1.5, harm: 'fiz' }, trans: { g: 0, reg: 'B2', psn: 1.5 },
+  neuro: { g: 0, reg: 'B2', psn: 1.5, vs: 2, lv: 30, wk: 36 }, angio: { g: 0, reg: 'B2', psn: 1.5, vs: 2 },
+  kard: { g: 0, reg: 'B2', psn: 2, law: 'psn1', lv: 18 }, transp: { g: 0, reg: 'B2', psn: 2, law: 'psn1', lv: 18 }, micro: { g: 0, reg: 'B2', psn: 2, law: 'psn1', lv: 18, wk: 36 },
+  gem: { g: 0, reg: 'B2', psn: 0.8 }, him: { g: 0, reg: 'B2', psn: 0.8 }, pat: { g: 0, reg: 'B2', psn: 1.5, law: 'psn5', harm: 'path' },
+  rent: { g: 0, reg: 'B2', harm: 'xray' }, uzi: { g: 0, reg: 'B2', harm: 'uzi' }, vlab: { g: 0, reg: 'B2', lab: 1 }, rez: { g: 0, reg: 'B2', nocat: 1 },
+  oper: { g: 1, reg: 'B4', psn: 1, vs: 1.5, nurse: 1, mid: 1 }, nanes: { g: 1, reg: 'B4', psn: 1, vs: 1.5, nurse: 1, mid: 1, harm: 'icu', lv: 18 },
+  nicu: { g: 1, reg: 'B4', psn: 1, vs: 1.5, nurse: 1, mid: 1, harm: 'icu', lv: 18 }, nsurg: { g: 1, reg: 'B4', psn: 0.5, vs: 1.5, nurse: 1, mid: 1 },
+  ntrav: { g: 1, reg: 'B4', psn: 1, nurse: 1, mid: 1 }, nneo: { g: 1, reg: 'B4', psn: 1, nurse: 1, mid: 1 }, nchem: { g: 1, reg: 'B4', psn: 0.4, nurse: 1, mid: 1 },
+  akush: { g: 1, reg: 'B4', psn: 1, mid: 1 }, akus2: { g: 1, reg: 'B4', mid: 1 },
+  npal: { g: 1, reg: 'B4', nurse: 1, mid: 1 }, nproc: { g: 1, reg: 'B4', nurse: 1, mid: 1 }, ner: { g: 1, reg: 'B4', nurse: 1, mid: 1 }, npr: { g: 1, reg: 'B3', nurse: 1, mid: 1 },
+  nfiz: { g: 1, reg: 'B4', nurse: 1, mid: 1, harm: 'fiz' }, diet: { g: 1, reg: 'B4', nurse: 1, mid: 1 }, feld: { g: 1, reg: 'B4', mid: 1 },
+  cfarm: { g: 2, reg: 'B3', wk: 36 }, prov: { g: 2, reg: 'B3', wk: 36 }, farm: { g: 2, reg: 'B4', wk: 36 },
+  slab: { g: 3, reg: 'B3', nocat: 1, lab: 1 }, lab: { g: 3, reg: 'B4', lab: 1, mid: 1 }, xlab: { g: 3, reg: 'B4', harm: 'xray', mid: 1 }, lfk: { g: 3, reg: 'B4', mid: 1 }, mreg: { g: 3, reg: 'B4', nocat: 1, lv: 0 }
+};
+// Вредность: доля, от чего считается (БДО или оклад), подпункт прил. 5, п. 2
+const HARM = {
+  icu: [0.2, 0, '9'], pus: [0.2, 0, '2'], str: [0.2, 0, '2'], fiz: [0.2, 0, '2'], inf: [0.2, 0, '1'], dia: [0.22, 0, '3'], cns: [0.22, 0, '6'], two: [0.23, 0, ''],
+  psy: [0.4, 0, '7'], lab: [0.4, 0, '10'], pal: [0.4, 0, '18'], path: [0.6, 0, '11'], uzi: [0.6, 0, '17'], hiv: [0.6, 1, '12'], xray: [1, 0, '16'],
+  tb: [1.9, 0, '14'], mdr: [2.2, 0, '15'], tbo: [0.6, 0, '13']
+};
+// Приказ № 1053, разделы 43 и 44: сокращённая неделя и дополнительный отпуск по отделению. Для остальных 40 часов и 12 дней
+const WEEK = { inf: 36, hiv: 36, tb: 36, mdr: 36, tbo: 36, psy: 36, pal: 36, xray: 30, uzi: 30 }, LEAVE = { hiv: 24, icu: 18, str: 18, xray: 18, uzi: 16, psy: 30 };
+const weekLaw = a => String(WEEK[a.harm] || (POS[a.pos] || {}).wk || 40);
+const harmDays = a => {
+  const P = POS[a.pos] || {}; if (P.lv === 0) return 0;
+  const h = P.lab && a.harm !== 'hiv' ? (a.harm === 'psy' ? 18 : 12) : LEAVE[a.harm] || 12; // лаборантам реанимации и психиатрии положено меньше, чем врачам и сёстрам
+  return Math.max(P.lv || 12, h);
+};
+// Норма часов месяца: рабочие дни пятидневки × длина дня
+const normHours = a => Math.round(numOf(a.normDays) * Number(a.weekH) / 5 * 100) / 100;
+const normOf = a => a.sched === 'h' ? normHours(a) : numOf(a.normDays);
+// Доля БДО за психоэмоциональную нагрузку: по должности, для высокоспециализированной помощи или по приказу
+// Инфекционная служба с 01.01.2026: врачам взрослой 450 % и детской 540 % БДО, среднему персоналу 350 %
+const infsOf = a => !has(a, 'infs') ? 0 : POS[a.pos].mid ? 3.5 : Number(a.infsV);
+const psnOf = a => { const P = POS[a.pos]; return has(a, 'vsmp') ? P.vs : P.psn || (has(a, 'psx') ? Number(a.psxV) : 0); };
+
+// Календарь пятидневки (баланс рабочего времени), отпуск по Правилам № 908
+const Cal = (() => {
+  const KURB = { 2025: '2025-06-06', 2026: '2026-05-27', 2027: '2027-05-16' }, CC = {};
+  const pad = n => (n < 10 ? '0' : '') + n;
+  const iso = (y, m, d) => y + '-' + pad(m) + '-' + pad(d);
+  const dIso = dt => iso(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+  const addD = (dt, n) => new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n);
+  const dmy = dt => pad(dt.getDate()) + '.' + pad(dt.getMonth() + 1) + '.' + dt.getFullYear();
+  const parse = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); if (!m) return null; const dt = new Date(+m[1], +m[2] - 1, +m[3]); return (dt.getMonth() === +m[2] - 1 && +m[1] >= 2000 && +m[1] <= 2100) ? dt : null; };
+  const wk = dt => dt.getDay() === 0 || dt.getDay() === 6;
+  function cal(y) {
+    if (CC[y]) return CC[y];
+    const st = [[1, 1], [1, 2], [3, 8], [3, 21], [3, 22], [3, 23], [5, 1], [5, 7], [5, 9], [7, 6], [10, 25], [12, 16]];
+    if (y <= 2025) st.push([8, 30]);
+    if (y >= 2027) st.push([3, 15]);
+    st.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const hol = {}, off = {};
+    st.forEach(s => { const k = iso(y, s[0], s[1]); hol[k] = 1; off[k] = 1; });
+    off[iso(y, 1, 7)] = 1;
+    if (KURB[y]) off[KURB[y]] = 1;
+    st.forEach(s => { const dt = new Date(y, s[0] - 1, s[1]); if (!wk(dt)) return; let n = addD(dt, 1); while (wk(n) || off[dIso(n)]) n = addD(n, 1); off[dIso(n)] = 1; });
+    return CC[y] = { hol, off };
+  }
+  const isWork = dt => !wk(dt) && !cal(dt.getFullYear()).off[dIso(dt)];
+  const isHol = dt => !!cal(dt.getFullYear()).hol[dIso(dt)];
+  function norm(y, m) { let n = 0, d = new Date(y, m, 1); while (d.getMonth() === m) { if (isWork(d)) n++; d = addD(d, 1); } return n; }
+  function leave(S, N) {
+    let c = 0, d = S, g = 0; const ex = [];
+    while (true) { if (isHol(d)) ex.push(d); else { c++; if (c >= N) break; } d = addD(d, 1); if (++g > 800) break; }
+    const E = d; let wd = 0;
+    for (d = S; d <= E; d = addD(d, 1)) if (isWork(d)) wd++;
+    return { S, E, ex, wd };
+  }
+  function period(S, n) {
+    let days = 0, a = '', b = '';
+    for (let i = n; i >= 1; i--) { let mm = S.getMonth() - i, yy = S.getFullYear(); while (mm < 0) { mm += 12; yy--; } days += norm(yy, mm); b = pad(mm + 1) + '.' + yy; a = a || b; }
+    return { days, a, b };
+  }
+  const defStart = () => { const now = new Date(); return iso(now.getFullYear() + (now.getMonth() >= 6 ? 1 : 0), 7, 1); };
+  return { norm, leave, period, parse, dmy, defStart };
+})();
+
+const numOf = v => { const n = Number(String(v == null ? '' : v).replace(',', '.').replace(/\s/g, '')); return isFinite(n) ? n : 0; };
+const pos0 = v => Math.max(0, numOf(v));
+const money2 = v => Number(v).toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₸';
+// Доплата отмечена и бывает у выбранной должности
+const has = (a, k) => !!a[k] && (!X[k][2] || !!X[k][2](POS[a.pos] || {}));
+
+// a — ответы. Возвращает строки расчётного листа (label — для заявления, short — для экрана) и итоги.
+function calcPay(a) {
+  const r1 = v => a.round1c ? Math.round(v) : Math.round(v * 100) / 100;
+  const P = POS[a.pos], { MRP, MZP } = normsOf(a.month), rural = a.place === 'rural';
+  const step = P.nocat ? 4 : CAT_STEP[a.cat] || 4, coeff = COEFF[P.reg][step][a.exp], mult = MULT[P.reg];
+  // Село: прил. 18, строка 1 — «повышенные оклады», поэтому 25 % входят в сам оклад и во все проценты от него
+  const base = r1(BDO * coeff * mult * (rural ? 1.25 : 1)), vr = rural ? t(', с повышением 25 % за село', ', ауыл үшін 25 % арттырылған') : '';
+  const rate = pos0(a.rate), hrs = a.sched === 'h', normDays = Math.max(1, normOf(a)), worked = a.full || String(a.workedDays).trim() === '' ? normDays : pos0(a.workedDays);
+  const dr = worked / normDays, one = Math.min(1, rate), rs = String(rate).replace('.', ',');
+  const L = [];
+  const add = (id, label, short, val, law) => { if (val > 0) L.push({ id, label, short, val, law, type: 'add' }); };
+  const pc = v => Math.round(v * 100), pct = v => pc(v) + ' %';
+
+  const DO = base * rate * dr, hour = base / Math.max(1, normHours(a));
+  const night = pos0(a.nightHours), hol = pos0(a.holHours), over = pos0(a.overHours), h_ = v => String(v).replace('.', ',');
+  add('do', t(`Должностной оклад (${rs} ст.)`, `Лауазымдық айлықақы (${rs} мөлшерлеме)`) + vr, t(`Оклад за ${rs} ст.`, `${rs} мөлшерлеме айлықақысы`) + vr, r1(DO));
+  if (has(a, 'spec')) add('spec', t('Надбавка за особые условия труда (10 % ДО)', 'Ерекше еңбек жағдайлары үшін үстемеақы (ЛА 10 %)'), t('Особые условия труда, 10 % оклада', 'Ерекше еңбек жағдайлары, айлықақының 10 %-ы'), r1(DO * 0.1));
+  const psn = a.noPsn ? 0 : psnOf(a);
+  if (psn) add('psn', t(`Доплата за психоэмоциональные и физические нагрузки (${pct(psn)} БДО)`, `Психоэмоционалдық және физикалық жүктеме үшін қосымша ақы (БЛА ${pct(psn)})`), t(`Психоэмоциональная нагрузка, ${pct(psn)} БДО`, `Психоэмоционалдық жүктеме, БЛА ${pct(psn)}`), r1(BDO * psn * (a.psn1 ? 1 : rate) * dr), has(a, 'vsmp') ? 'psn1' : P.law || (P.psn ? 'psn2' : 'psx'));
+  if (HARM[a.harm]) {
+    const [p, ofDO] = HARM[a.harm], n = L_(a, 'harm').replace(/, (айлықақының )?\d+ %.*$/, '');
+    add('harm', t(`Доплата за вредные условия труда (${pct(p)} ${ofDO ? 'ДО' : 'БДО'}): ${n}`, `Зиянды еңбек жағдайлары үшін қосымша ақы (${ofDO ? 'ЛА' : 'БЛА'} ${pct(p)}): ${n}`), t(`Вредные условия, ${pct(p)} ${ofDO ? 'оклада' : 'БДО'}`, `Зиянды жағдайлар, ${ofDO ? 'айлықақының' : 'БЛА'} ${pct(p)}`), r1((ofDO ? DO : BDO * rate * dr) * p));
+  }
+  const inf = infsOf(a);
+  if (inf) add('infs', t(`Доплата за работу в инфекционной службе (${pct(inf)} БДО)`, `Инфекциялық қызметтегі жұмыс үшін қосымша ақы (БЛА ${pct(inf)})`), t(`Инфекционная служба, ${pct(inf)} БДО`, `Инфекциялық қызмет, БЛА ${pct(inf)}`), r1(BDO * inf * rate * (a.infsDays ? a.infsDays / Math.max(1, numOf(a.normDays)) : dr)));
+  if (has(a, 'head')) add('head', t('Заведование отделением или кабинетом (50 % БДО)', 'Бөлімшені немесе кабинетті меңгеру (БЛА 50 %)'), t('Заведование отделением или кабинетом', 'Бөлімшені немесе кабинетті меңгеру'), r1(BDO * 0.5 * one * dr), P.reg === 'B2' || a.pos === 'feld' ? 'head' : 'head18');
+  if (has(a, 'burn')) add('burn', t('Доплата за лечение и обслуживание ожоговых больных (20 % БДО)', 'Күйік алған науқастарды емдеу және күту үшін қосымша ақы (БЛА 20 %)'), t('Ожоговые больные, 20 % БДО', 'Күйік алған науқастар, БЛА 20 %'), r1(BDO * 0.2 * rate * dr));
+  if (has(a, 'kids')) add('kids', t('Доплата за лечение и реабилитацию детей с дефектами физического развития (20 % БДО)', 'Дене дамуында кемістігі бар балаларды емдеу және оңалту үшін қосымша ақы (БЛА 20 %)'), t('Дети с дефектами физического развития, 20 % БДО', 'Дене дамуында кемістігі бар балалар, БЛА 20 %'), r1(BDO * 0.2 * rate * dr));
+  if (has(a, 'senior')) { const g = a.seniorV === '0.30'; add('senior', g ? t('Доплата за статус «Главная медсестра» (30 % БДО)', '«Бас мейіргер» мәртебесі үшін қосымша ақы (БЛА 30 %)') : t('Доплата за статус «Старшая медсестра» (25 % БДО)', '«Аға мейіргер» мәртебесі үшін қосымша ақы (БЛА 25 %)'), g ? t('Главная медсестра, 30 % БДО', 'Бас мейіргер, БЛА 30 %') : t('Старшая медсестра, 25 % БДО', 'Аға мейіргер, БЛА 25 %'), r1(BDO * Number(a.seniorV) * one * dr)); }
+  if (has(a, 'comb')) add('comb', t(`Доплата за совмещение, расширение зоны обслуживания (${pc(a.combV)} % ДО)`, `Қоса атқару, қызмет көрсету аймағын кеңейту үшін қосымша ақы (ЛА ${pc(a.combV)} %)`), t(`Совмещение, ${pc(a.combV)} % оклада`, `Қоса атқару, айлықақының ${pc(a.combV)} %-ы`), r1(DO * Number(a.combV)));
+  if (night) add('night', t(`Доплата за работу в ночное время (50 % часовой ставки, ${h_(night)} ч)`, `Түнгі уақыттағы жұмыс үшін қосымша ақы (сағаттық мөлшерлеменің 50 %-ы, ${h_(night)} сағ)`), t(`Ночные часы (${String(night).replace('.', ',')} ч)`, `Түнгі сағаттар (${String(night).replace('.', ',')} сағ)`), r1(hour * night * 0.5));
+  if (hol) add('hol', t(`Доплата за работу в выходные и праздничные дни (50 % часовой ставки, ${h_(hol)} ч)`, `Демалыс және мереке күндеріндегі жұмыс үшін қосымша ақы (сағаттық мөлшерлеменің 50 %-ы, ${h_(hol)} сағ)`), t(`Выходные и праздничные часы (${h_(hol)} ч)`, `Демалыс және мереке сағаттары (${h_(hol)} сағ)`), r1(hour * hol * 0.5));
+  // Эти часы не входят в оклад, поэтому платится и сам час, и 50 % сверху. overK меняет только подсказка о расхождении
+  if (over) add('over', t(`Оплата часов сверх нормы в полуторном размере (${h_(over)} ч)`, `Нормадан тыс сағаттарға бір жарым есе ақы (${h_(over)} сағ)`), t(`Часы сверх нормы, в 1,5 раза (${h_(over)} ч)`, `Нормадан тыс сағаттар, 1,5 есе (${h_(over)} сағ)`), r1(hour * over * (a.overK || 1.5)));
+  if (has(a, 'eco')) add('eco', t(`Доплата за работу в зоне экологического бедствия (${pc(a.ecoV)} % ДО)`, `Экологиялық апат аймағындағы жұмыс үшін қосымша ақы (ЛА ${pc(a.ecoV)} %)`), t(`Зона экологического бедствия, ${pc(a.ecoV)} % оклада`, `Экологиялық апат аймағы, айлықақының ${pc(a.ecoV)} %-ы`), r1(DO * Number(a.ecoV)));
+  if (has(a, 'rad')) add('rad', t(`Доплата за работу на территории радиационного риска (${String(Number(a.radV)).replace('.', ',')} МРП)`, `Радиациялық қатер аумағындағы жұмыс үшін қосымша ақы (${String(Number(a.radV)).replace('.', ',')} АЕК)`), t('Территория радиационного риска', 'Радиациялық қатер аумағы'), r1(Number(a.radV) * MRP * dr));
+  if (has(a, 'sk')) add('sk', t('Дифференцированная доплата', 'Сараланған қосымша ақы'), t('Дифференцированная доплата', 'Сараланған қосымша ақы'), r1(pos0(a.skV)));
+  if (has(a, 'other')) add('other', t('Другие доплаты и премии', 'Басқа қосымша ақылар мен сыйлықақылар'), t('Другие доплаты и премии', 'Басқа қосымша ақылар мен сыйлықақылар'), r1(pos0(a.otherV)));
+
+  const gross = Math.round(L.reduce((s, x) => s + x.val, 0) * 100) / 100;
+  const std = a.tax === 'no';
+  const opv = std ? r1(Math.min(gross, 50 * MZP) * 0.10) : 0, vosms = std ? r1(Math.min(gross, 20 * MZP) * 0.02) : 0;
+  const ipn = r1(Math.max(0, gross - opv - vosms - (a.deduct ? 30 * MRP : 0)) * 0.10);
+  const infs = a.unionInf ? (L.find(l => l.id === 'infs') || { val: 0 }).val : 0, union = a.union ? r1((gross - infs) * 0.01) : 0, debt = pos0(a.debt);
+  const cut = (short, val, law) => { if (val > 0) L.push({ id: 'tax', law, label: short, short, val, type: 'sub' }); };
+  cut(t('Пенсионный взнос (ОПВ), 10 %', 'Зейнетақы жарнасы (МЗЖ), 10 %'), opv, 'opv');
+  cut(t('Медицинское страхование (ВОСМС), 2 %', 'Медициналық сақтандыру (МӘМС), 2 %'), vosms, 'vosms');
+  cut(t('Подоходный налог (ИПН), 10 %', 'Жеке табыс салығы (ЖТС), 10 %'), ipn, 'ipn');
+  cut(t('Профсоюз, 1 %', 'Кәсіподақ, 1 %'), union);
+  cut(t('Долг или аванс с прошлого месяца', 'Өткен айдан берешек немесе аванс'), debt);
+  const ded = Math.round((opv + vosms + ipn + union) * 100) / 100;
+  return { reg: P.reg, step, coeff, mult, base, rate, hrs, normDays, worked, gross, ded, debt, net: Math.max(0, Math.round((gross - ded - debt) * 100) / 100), lines: L };
+}
+// Название выбранного варианта из списка
+const L_ = (a, k) => { const o = L[k][1].find(x => x[0] === a[k]); return o ? t(o[1], o[2]) : ''; };
+
+// Основание каждой строки. Номера приложений, пунктов и строк сверены с текстом ПП № 1193 на adilet.zan.kz
+const LAW = {
+  do: ['ПП № 1193, прил. 2; должности: приказ № 1043; стаж: приказ № 685', '№ 1193 қаулы, 2-қосымша; лауазымдар: № 1043 бұйрық; өтіл: № 685 бұйрық'],
+  spec: ['ПП № 1193, прил. 18, строка 15', '№ 1193 қаулы, 18-қосымша, 15-жол'],
+  psn1: ['ПП № 1193, прил. 5, п. 5, пп. 1; прил. 21', '№ 1193 қаулы, 5-қосымша, 5-тармақ, 1) тармақша; 21-қосымша'],
+  psn2: ['ПП № 1193, прил. 5, п. 5, пп. 2; прил. 21', '№ 1193 қаулы, 5-қосымша, 5-тармақ, 2) тармақша; 21-қосымша'],
+  psn5: ['ПП № 1193, прил. 5, п. 5, пп. 5; прил. 21', '№ 1193 қаулы, 5-қосымша, 5-тармақ, 5) тармақша; 21-қосымша'],
+  psx: ['Приказ по больнице; ПП № 1193, прил. 5, п. 5', 'Аурухана бұйрығы; № 1193 қаулы, 5-қосымша, 5-тармақ'],
+  infs: ['ПП № 1193, прил. 5, п. 3 с изменениями по ПП № 1131 от 23.12.2025; отраслевое соглашение, п. 5.5', '№ 1193 қаулы, 5-қосымша, 3-тармақ, 23.12.2025 № 1131 қаулының өзгерістерімен; салалық келісім, 5.5-тармақ'],
+  burn: ['ПП № 1193, прил. 5, п. 3, пп. 2', '№ 1193 қаулы, 5-қосымша, 3-тармақ, 2) тармақша'],
+  kids: ['ПП № 1193, прил. 5, п. 3, пп. 3', '№ 1193 қаулы, 5-қосымша, 3-тармақ, 3) тармақша'],
+  head: ['ПП № 1193, прил. 5, п. 1, пп. 2', '№ 1193 қаулы, 5-қосымша, 1-тармақ, 2) тармақша'],
+  head18: ['ПП № 1193, прил. 18, строка 14', '№ 1193 қаулы, 18-қосымша, 14-жол'],
+  senior: ['ПП № 1193, прил. 5, примечание 4', '№ 1193 қаулы, 5-қосымша, 4-ескертпе'],
+  comb: ['ПП № 1193, прил. 18, строка 5; Трудовой кодекс, ст. 111', '№ 1193 қаулы, 18-қосымша, 5-жол; Еңбек кодексі, 111-бап'],
+  night: ['ПП № 1193, прил. 18, строка 2; Трудовой кодекс, ст. 110', '№ 1193 қаулы, 18-қосымша, 2-жол; Еңбек кодексі, 110-бап'],
+  hol: ['ПП № 1193, прил. 18, строка 3; Трудовой кодекс, ст. 109', '№ 1193 қаулы, 18-қосымша, 3-жол; Еңбек кодексі, 109-бап'],
+  over: ['ПП № 1193, прил. 18, строка 4; Трудовой кодекс, ст. 108', '№ 1193 қаулы, 18-қосымша, 4-жол; Еңбек кодексі, 108-бап'],
+  eco: ['ПП № 1193, прил. 18, строка 7', '№ 1193 қаулы, 18-қосымша, 7-жол'],
+  rad: ['ПП № 1193, прил. 18, строка 8', '№ 1193 қаулы, 18-қосымша, 8-жол'],
+  sk: ['Правила поощрения, приказ № ҚР ДСМ-278/2020, глава 2', 'Көтермелеу қағидалары, № ҚР ДСМ-278/2020 бұйрық, 2-тарау'],
+  opv: ['Социальный кодекс', 'Әлеуметтік кодекс'],
+  vosms: ['Закон об обязательном социальном медицинском страховании', 'Міндетті әлеуметтік медициналық сақтандыру туралы заң'],
+  ipn: ['Налоговый кодекс', 'Салық кодексі']
+};
+const lawOf = l => {
+  if (l.id === 'harm') { const p = HARM[A.harm][2]; return p ? t(`ПП № 1193, прил. 5, п. 2, пп. ${p}`, `№ 1193 қаулы, 5-қосымша, 2-тармақ, ${p}) тармақша`) : t('ПП № 1193, прил. 5, примечание 1', '№ 1193 қаулы, 5-қосымша, 1-ескертпе'); }
+  const x = LAW[l.law || l.id];
+  return x ? t(x[0], x[1]) + (l.id === 'do' && A.place === 'rural' ? t('; село: прил. 18, строка 1', '; ауыл: 18-қосымша, 1-жол') : '') : '';
+};
+
+// Сверка с расчётным листком: сумма «Начислено» из листка против расчёта. До SAME ₸ набегает на округлении строк.
+const SAME = 3;
+const slipSum = r => { const s = numOf(A.slip); return s >= r.gross * 0.2 ? s : 0; }; // пока сумму дописывают, не сравниваем
+const slipDiff = r => { const s = slipSum(r); return s ? Math.round((r.gross - s) * 100) / 100 : null; };
+
+// Какое одно условие (или две недостающие доплаты) превращает расчёт в сумму листка. Это подсказка, где искать, а не вывод.
+let causeMemo = { key: '', list: [] };
+function causes(a, slip) {
+  const key = JSON.stringify([a, slip, TRF_LANG]);
+  if (causeMemo.key === key) return causeMemo.list;
+  const list = [], put = x => { if (!list.includes(x)) list.push(x); };
+  const near = v => Math.abs(v - slip) <= SAME, hit = p => near(calcPay(Object.assign({}, a, p)).gross);
+  const P = POS[a.pos], name = k => t(X[k][0][0], X[k][0][1]), miss = n => t(`В листке не хватает строки «${n}».`, `Парақта «${n}» жолы жоқ.`);
+  if (a.place === 'rural') {
+    if (hit({ place: 'city' })) put(t('В листке не посчитано повышение за село: +25 % к окладу.', 'Парақта ауыл үшін арттыру есептелмеген: айлықақыға +25 %.'));
+    // 25 % отдельной строкой только к окладу
+    const c = calcPay(Object.assign({}, a, { place: 'city' })), d = c.lines.find(l => l.id === 'do').val;
+    if (near(c.gross + d * 0.25)) put(t('25 % за село добавлены отдельной строкой только к окладу. По постановлению повышается сам оклад, поэтому и проценты считаются от большей суммы.', 'Ауыл үшін 25 % тек айлықақыға бөлек жолмен қосылған. Қаулы бойынша айлықақының өзі артады, сондықтан пайыздар да үлкенірек сомадан есептеледі.'));
+  } else if (hit({ place: 'rural' })) put(t('Листок посчитан как для села: оклад выше на 25 %.', 'Парақ ауылдағыдай есептелген: айлықақы 25 %-ға жоғары.'));
+  if (P.vs) {
+    const on = has(a, 'vsmp'), pct = v => Math.round(v * 100) + ' %';
+    if (hit({ vsmp: !on })) put(on ? t(`Доплата за нагрузку посчитана как в обычном отделении, ${pct(P.psn)} БДО, а не ${pct(P.vs)}.`, `Жүктеме үшін қосымша ақы кәдімгі бөлімшедегідей есептелген: БЛА ${pct(P.psn)}, ал ${pct(P.vs)} емес.`) : t(`Доплата за нагрузку посчитана как за высокоспециализированную помощь, ${pct(P.vs)} БДО.`, `Жүктеме үшін қосымша ақы жоғары мамандандырылған көмек ретінде есептелген: БЛА ${pct(P.vs)}.`));
+  }
+  if (has(a, 'infs')) {
+    const md = Math.max(1, numOf(a.normDays));
+    if (a.sched === 'h' && !a.full) for (let d = md; d > 0; d--) if (hit({ infsDays: d })) put(d === md ? t('Доплата за инфекционную службу в листке начислена за полный месяц, без уменьшения по часам.', 'Парақта инфекциялық қызмет үшін қосымша ақы сағат бойынша азайтылмай, толық айға есептелген.') : t(`Доплата за инфекционную службу в листке посчитана по дням: ${d} из ${ru(md)}. Остальное по часам.`, `Парақта инфекциялық қызмет үшін қосымша ақы күн бойынша есептелген: ${ru(md)} күннің ${d} күні. Қалғаны сағат бойынша.`));
+  } else if (X.infs[2](P) && !P.mid) L.infsV[1].forEach(o => { if (hit({ infs: true, infsV: o[0] })) put(t(`В листке есть «Инфекционная служба» (${o[1].toLowerCase().replace('бдо', 'БДО')}), а в форме это не отмечено.`, `Парақта «Инфекциялық қызмет» бар (${o[2].toLowerCase().replace('бла', 'БЛА')}), ал нысанда белгіленбеген.`)); });
+  // Часы сверх нормы не входят в оклад: один листок платит их в одинарном размере, другой только доплату 50 %
+  if (pos0(a.overHours)) {
+    if (hit({ overK: 1 })) put(t('Часы сверх нормы оплачены в одинарном размере. По Трудовому кодексу положено не меньше полуторного.', 'Нормадан тыс сағаттар бір есе төленген. Еңбек кодексі бойынша кемінде бір жарым есе төленуге тиіс.'));
+    if (hit({ overK: 0.5 })) put(t('За часы сверх нормы начислена только доплата 50 %, а сами часы не оплачены.', 'Нормадан тыс сағаттар үшін тек 50 % қосымша ақы есептелген, ал сағаттардың өзі төленбеген.'));
+  }
+  // Что можно убрать по одному
+  const off = Object.keys(X).filter(k => k !== 'vsmp' && has(a, k)).map(k => [{ [k]: false }, name(k)]);
+  if (P.psn) off.push([{ noPsn: true }, t('Психоэмоциональная нагрузка', 'Психоэмоционалдық жүктеме')]);
+  if (a.harm !== '0') off.push([{ harm: '0' }, t('Вредные условия труда', 'Зиянды еңбек жағдайлары')]);
+  if (pos0(a.nightHours)) off.push([{ nightHours: '' }, t('Ночные часы', 'Түнгі сағаттар')]);
+  if (pos0(a.holHours)) off.push([{ holHours: '' }, t('Выходные и праздничные часы', 'Демалыс және мереке сағаттары')]);
+  if (pos0(a.overHours)) off.push([{ overHours: '' }, t('Часы сверх нормы', 'Нормадан тыс сағаттар')]);
+  off.forEach(([p, n]) => { if (hit(p)) put(miss(n)); });
+  Object.keys(X).forEach(k => { if (!a[k] && !['other', 'sk', 'vsmp'].includes(k) && has({ pos: a.pos, [k]: true }, k) && hit({ [k]: true })) put(t(`В листке есть «${name(k)}», а в форме это не отмечено.`, `Парақта «${name(k)}» бар, ал нысанда белгіленбеген.`)); });
+  if (P.psn && pos0(a.rate) !== 1 && hit({ psn1: true })) put(t('Доплата за психоэмоциональную нагрузку посчитана за одну ставку, а не за вашу нагрузку.', 'Психоэмоционалдық жүктеме үшін қосымша ақы сіздің жүктемеңізге емес, бір мөлшерлемеге есептелген.'));
+  const pick = k => L[k][1].forEach(o => { if (o[0] !== a[k] && !(o[0] === '0' && k !== 'exp' && k !== 'cat') && hit({ [k]: o[0] })) put(t(`${title(k)}: в листке посчитано «${o[1]}», а в форме «${L_(a, k)}».`, `${title(k)}: парақта «${o[2]}» бойынша есептелген, ал нысанда «${L_(a, k)}».`)); });
+  ['exp', 'harm'].concat(P.nocat ? [] : ['cat'], pos0(a.nightHours) || pos0(a.holHours) || pos0(a.overHours) ? ['weekH'] : []).forEach(pick);
+  ['infs', 'eco', 'rad', 'comb', 'senior', 'psx'].forEach(k => { if (has(a, k)) pick(k + 'V'); });
+  for (let v = 0.25; v <= 2; v += 0.25) if (v !== pos0(a.rate) && hit({ rate: String(v) })) put(t(`Ставка: в листке ${ru(v)}, а в форме ${ru(a.rate)}.`, `Мөлшерлеме: парақта ${ru(v)}, ал нысанда ${ru(a.rate)}.`));
+  const nd = Math.max(1, normOf(a)), hrs = a.sched === 'h';
+  for (let d = 1; d <= nd; d++) if ((a.full ? nd : pos0(a.workedDays)) !== d && hit({ full: false, workedDays: String(d) })) put(hrs ? t(`Часы: в листке оплачено ${d} из ${ru(nd)} часов.`, `Сағаттар: парақта ${ru(nd)} сағаттың ${d} сағаты төленген.`) : t(`Дни: в листке оплачено ${d} из ${ru(nd)} рабочих дней.`, `Күндер: парақта ${ru(nd)} жұмыс күнінің ${d} күні төленген.`));
+  if (!list.length) off.forEach((x, i) => off.slice(i + 1).forEach(y => { if (hit(Object.assign({}, x[0], y[0]))) put(t(`В листке не хватает двух строк: «${x[1]}» и «${y[1]}».`, `Парақта екі жол жоқ: «${x[1]}» және «${y[1]}».`)); }));
+  causeMemo = { key, list: list.slice(0, 4) };
+  return causeMemo.list;
+}
+
+// Отпуск: 30 дней гражданским служащим (Трудовой кодекс, ст. 139, п. 10) или по отраслевому соглашению на 2026–2028 годы, п. 6.2, и ещё от 12 до 30 медикам за вредность (приказ № 1053)
+const vacLen = a => Math.min(90, Math.max(1, Math.round(numOf(a.vLen)) || 30 + harmDays(a)));
+// Отпускные: Единые правила исчисления средней заработной платы № 908, п. 7–9. Рабочие дни берутся из календаря, но их можно вписать вручную.
+const vacDays = a => {
+  const S = Cal.parse(a.vStart) || Cal.parse(Cal.defStart()), months = Math.min(12, Math.max(1, Math.round(numOf(a.vMonths)) || 12));
+  return { S, months, lv: Cal.leave(S, vacLen(a)), pr: Cal.period(S, months) };
+};
+function calcVac(a, pay) {
+  const r1 = v => a.round1c ? Math.round(v) : Math.round(v * 100) / 100;
+  const { months, lv, pr } = vacDays(a);
+  const own = (v, auto) => numOf(v) > 0 ? Math.max(1, Math.round(numOf(v))) : auto;
+  const pd = own(a.vPd, pr.days), wd = own(a.vWd, lv.wd);
+  const avg = a.vSync ? pay.gross : pos0(a.vAvg);
+  const earn = Math.round(avg * months * 100) / 100, daily = Math.round(earn / pd * 100) / 100;
+  const vp = r1(daily * wd), health = r1(pay.base * Math.min(1, pay.rate));
+  return { avg, months, pd, wd, from: Cal.dmy(lv.S), to: Cal.dmy(lv.E), earn, daily, pay: vp, health, total: vp + health };
+}
+
+// =========================================================================
+// СПИСКИ И ОТВЕТЫ
+// =========================================================================
+const GROUPS = [['Врачи', 'Дәрігерлер'], ['Медсёстры, акушерки, фельдшеры', 'Мейіргерлер, акушерлер, фельдшерлер'], ['Аптека', 'Дәріхана'], ['Лаборатория, диагностика, другие', 'Зертхана, диагностика, басқалар']];
+const L = {
+  pos: [['Должность', 'Лауазым'], [
+    ['ter', 'Врач-терапевт', 'Дәрігер-терапевт'],
+    ['spec', 'Врач-специалист', 'Дәрігер-маман'],
+    ['clin', 'Клинический фармаколог', 'Клиникалық фармаколог'],
+    ['er', 'Врач приёмного отделения', 'Қабылдау бөлімшесінің дәрігері'],
+    ['surg', 'Врач хирургического профиля', 'Хирургиялық бейіндегі дәрігер'],
+    ['trav', 'Травматолог-ортопед', 'Травматолог-ортопед'],
+    ['akgin', 'Акушер-гинеколог', 'Акушер-гинеколог'],
+    ['neon', 'Неонатолог', 'Неонатолог'],
+    ['anest', 'Анестезиолог-реаниматолог', 'Анестезиолог-реаниматолог'],
+    ['endo', 'Эндоскопист', 'Эндоскопист'],
+    ['trans', 'Трансфузиолог', 'Трансфузиолог'],
+    ['neuro', 'Нейрохирург', 'Нейрохирург'],
+    ['angio', 'Ангиохирург', 'Ангиохирург'],
+    ['kard', 'Кардиохирург', 'Кардиохирург'],
+    ['transp', 'Трансплантолог', 'Трансплантолог'],
+    ['micro', 'Микрохирург', 'Микрохирург'],
+    ['gem', 'Гематолог', 'Гематолог'],
+    ['him', 'Химиотерапевт', 'Химиотерапевт'],
+    ['pat', 'Патологоанатом', 'Патологоанатом'],
+    ['rent', 'Врач-рентгенолог', 'Дәрігер-рентгенолог'],
+    ['uzi', 'Врач ультразвуковой диагностики', 'Ультрадыбыстық диагностика дәрігері'],
+    ['vlab', 'Врач-лаборант', 'Дәрігер-зертханашы'],
+    ['rez', 'Врач-резидент', 'Дәрігер-резидент'],
+    ['npal', 'Палатная медсестра', 'Палата мейіргері'],
+    ['nproc', 'Процедурная медсестра', 'Ем-шара мейіргері'],
+    ['ner', 'Медсестра приёмного отделения', 'Қабылдау бөлімшесінің мейіргері'],
+    ['oper', 'Операционная медсестра', 'Операция мейіргері'],
+    ['nanes', 'Медсестра-анестезист', 'Анестезист мейіргер'],
+    ['nicu', 'Медсестра интенсивной терапии', 'Қарқынды терапия мейіргері'],
+    ['nsurg', 'Медсестра хирургического отделения', 'Хирургия бөлімшесінің мейіргері'],
+    ['ntrav', 'Медсестра травматологического отделения', 'Травматология бөлімшесінің мейіргері'],
+    ['nneo', 'Медсестра отделения новорождённых', 'Жаңа туған нәрестелер бөлімшесінің мейіргері'],
+    ['nchem', 'Медсестра химиотерапии', 'Химиотерапия мейіргері'],
+    ['npr', 'Медсестра расширенной практики', 'Кеңейтілген практика мейіргері'],
+    ['nfiz', 'Медсестра физиотерапии', 'Физиотерапия мейіргері'],
+    ['diet', 'Диетическая сестра', 'Диеталық мейіргер'],
+    ['akush', 'Акушерка родильного отделения', 'Босандыру бөлімшесінің акушері'],
+    ['akus2', 'Акушерка другого отделения', 'Басқа бөлімшенің акушері'],
+    ['feld', 'Фельдшер', 'Фельдшер'],
+    ['cfarm', 'Клинический фармацевт', 'Клиникалық фармацевт'],
+    ['prov', 'Провизор', 'Провизор'],
+    ['farm', 'Фармацевт', 'Фармацевт'],
+    ['slab', 'Специалист лаборатории', 'Зертхана маманы'],
+    ['lab', 'Лаборант', 'Зертханашы'],
+    ['xlab', 'Рентгенолаборант', 'Рентген-зертханашы'],
+    ['lfk', 'Инструктор по лечебной физкультуре', 'Емдік дене шынықтыру нұсқаушысы'],
+    ['mreg', 'Медицинский регистратор', 'Медициналық тіркеуші']]],
+  exp: [['Стаж по специальности', 'Мамандық бойынша өтіл'], [
+    ['0', 'До 1 года', '1 жылға дейін'],
+    ['1', 'От 1 до 2 лет', '1 жылдан 2 жылға дейін'],
+    ['2', 'От 2 до 3 лет', '2 жылдан 3 жылға дейін'],
+    ['3', 'От 3 до 5 лет', '3 жылдан 5 жылға дейін'],
+    ['5', 'От 5 до 7 лет', '5 жылдан 7 жылға дейін'],
+    ['7', 'От 7 до 10 лет', '7 жылдан 10 жылға дейін'],
+    ['10', 'От 10 до 13 лет', '10 жылдан 13 жылға дейін'],
+    ['13', 'От 13 до 16 лет', '13 жылдан 16 жылға дейін'],
+    ['16', 'От 16 до 20 лет', '16 жылдан 20 жылға дейін'],
+    ['20', 'От 20 до 25 лет', '20 жылдан 25 жылға дейін'],
+    ['25', 'Больше 25 лет', '25 жылдан астам']]],
+  cat: [['Категория', 'Санат'], [
+    ['0', 'Без категории', 'Санатсыз'],
+    ['2', 'Вторая', 'Екінші'],
+    ['1', 'Первая', 'Бірінші'],
+    ['h', 'Высшая', 'Жоғары']]],
+  place: [['Где вы работаете', 'Қайда жұмыс істейсіз'], [
+    ['city', 'Город', 'Қала'],
+    ['rural', 'Село', 'Ауыл']]],
+  org: [['Тип организации', 'Ұйым түрі'], [
+    ['phv', 'КГП или РГП на ПХВ', 'ШЖҚ КМК немесе РМК'],
+    ['gu', 'КГКП, КГУ или РГУ', 'КМҚК, КММ немесе РММ'],
+    ['no', 'Не знаю', 'Білмеймін']]],
+  sched: [['График', 'Жұмыс кестесі'], [
+    ['d', 'Пятидневка', 'Бес күндік апта'],
+    ['h', 'Смены и дежурства по часам', 'Ауысым мен кезекшілік, сағатпен']]],
+  weekH: [['Рабочая неделя', 'Жұмыс аптасы'], [
+    ['40', '40 часов', '40 сағат'],
+    ['36', '36 часов', '36 сағат'],
+    ['30', '30 часов', '30 сағат']]],
+  harm: [['Отделение с вредными условиями', 'Зиянды еңбек жағдайлары бар бөлімше'], [
+    ['0', 'Нет', 'Жоқ'],
+    ['icu', 'Реанимация, интенсивная терапия, 20 %', 'Реанимация, қарқынды терапия, 20 %'],
+    ['pus', 'Гнойная хирургия, 20 %', 'Іріңді хирургия, 20 %'],
+    ['str', 'Инсультное отделение, 20 %', 'Инсульт бөлімшесі, 20 %'],
+    ['fiz', 'Эндоскопия, физиотерапия, литотрипсия, 20 %', 'Эндоскопия, физиотерапия, литотрипсия, 20 %'],
+    ['inf', 'Инфекционное, кожно-венерологическое, гериатрия, 20 %', 'Инфекциялық, тері-венерологиялық, гериатрия, 20 %'],
+    ['dia', 'Гемодиализ, плазмаферез, барокамера, 22 %', 'Гемодиализ, плазмаферез, барокамера, 22 %'],
+    ['cns', 'Поражения нервной системы с нарушением психики, 22 %', 'Психикасы бұзылған жүйке жүйесінің зақымданулары, 22 %'],
+    ['two', 'Два основания по 20–22 %, вместе 23 %', '20–22 %-дық екі негіз, бірге 23 %'],
+    ['psy', 'Психиатрия, наркология, 40 %', 'Психиатрия, наркология, 40 %'],
+    ['lab', 'Лаборатория: возбудители инфекций, реактивы, 40 %', 'Зертхана: инфекция қоздырғыштары, реактивтер, 40 %'],
+    ['pal', 'Паллиативное отделение, хоспис, 40 %', 'Паллиативтік бөлімше, хоспис, 40 %'],
+    ['path', 'Патологоанатомическое отделение, 60 %', 'Патологоанатомиялық бөлімше, 60 %'],
+    ['uzi', 'УЗИ, 60 %', 'УДЗ, 60 %'],
+    ['hiv', 'ВИЧ и СПИД, 60 % оклада', 'АИТВ және ЖИТС, айлықақының 60 %-ы'],
+    ['xray', 'Рентген, 100 %', 'Рентген, 100 %'],
+    ['tb', 'Туберкулёзное отделение, 190 %', 'Туберкулёз бөлімшесі, 190 %'],
+    ['mdr', 'Устойчивый туберкулёз (МЛУ), 220 %', 'Дәріге төзімді туберкулёз, 220 %'],
+    ['tbo', 'Туберкулёзная больница: аптека, регистратура, 60 %', 'Туберкулёз ауруханасы: дәріхана, тіркеу бөлімі, 60 %']]],
+  psxV: [['Размер доплаты за нагрузку', 'Жүктеме үшін қосымша ақы мөлшері'], ['0.4', '0.5', '0.8', '1', '1.5', '2'].map(v => [v, Math.round(v * 100) + ' % БДО', 'БЛА ' + Math.round(v * 100) + ' %'])],
+  infsV: [['Какая служба', 'Қандай қызмет'], [
+    ['4.5', 'Взрослая, 450 % БДО', 'Ересектер, БЛА 450 %'],
+    ['5.4', 'Детская, 540 % БДО', 'Балалар, БЛА 540 %']]],
+  seniorV: [['Статус медсестры', 'Мейіргер мәртебесі'], [
+    ['0.25', 'Старшая, 25 % БДО', 'Аға, БЛА 25 %'],
+    ['0.30', 'Главная, 30 % БДО', 'Бас, БЛА 30 %']]],
+  combV: [['Процент за совмещение', 'Қоса атқару пайызы'], ['0.10', '0.15', '0.20', '0.25', '0.30', '0.35', '0.40', '0.45', '0.50'].map(v => [v, Math.round(v * 100) + ' % оклада', 'айлықақының ' + Math.round(v * 100) + ' %-ы'])],
+  tax: [['Вы пенсионер?', 'Сіз зейнеткерсіз бе?'], [
+    ['no', 'Нет', 'Жоқ'],
+    ['age', 'Да, по возрасту', 'Иә, жасы бойынша'],
+    ['mil', 'Да, по выслуге лет', 'Иә, еңбек сіңірген жылдары үшін']]],
+  ecoV: [['Зона', 'Аймақ'], [
+    ['0.50', 'Катастрофа, 50 %', 'Апат аймағы, 50 %'],
+    ['0.30', 'Кризис, 30 %', 'Дағдарыс аймағы, 30 %'],
+    ['0.20', 'Предкризисная, 20 %', 'Дағдарыс алдындағы, 20 %']]],
+  radV: [['Зона', 'Аймақ'], [
+    ['2.00', 'Чрезвычайный риск', 'Төтенше қатер'],
+    ['1.75', 'Максимальный риск', 'Ең жоғары қатер'],
+    ['1.50', 'Повышенный риск', 'Жоғары қатер'],
+    ['1.25', 'Минимальный риск', 'Ең төменгі қатер'],
+    ['1.00', 'Льготный статус', 'Жеңілдікті мәртебе']]],
+};
+// Доплаты, которые бывают не у всех: название и пояснение на двух языках, третье — для каких должностей. {n} — n МРП за выбранный месяц
+const X = {
+  spec: [['Особые условия труда', 'Ерекше еңбек жағдайлары'], ['10 % оклада, обычно платят всем', 'Айлықақының 10 %-ы, әдетте бәріне төленеді']],
+  infs: [['Инфекционная служба', 'Инфекциялық қызмет'], ['Врачам 450 или 540 % БДО, среднему медперсоналу 350 %', 'Дәрігерлерге БЛА 450 немесе 540 %, орта медперсоналға 350 %'], p => p.reg === 'B2' || p.mid],
+  vsmp: [['Высокоспециализированная помощь', 'Жоғары мамандандырылған көмек'], ['Кардиохирургия, нейрохирургия, трансплантология, микрохирургия: доплата за нагрузку выше', 'Кардиохирургия, нейрохирургия, трансплантология, микрохирургия: жүктеме үшін қосымша ақы жоғары'], p => p.vs],
+  psx: [['Психоэмоциональная нагрузка по приказу', 'Бұйрық бойынша психоэмоционалдық жүктеме'], ['Отметьте, если строка есть в вашем листке или приказе', 'Парағыңызда немесе бұйрықта бар болса, белгілеңіз'], p => !p.psn],
+  head: [['Заведование отделением или кабинетом', 'Бөлімшені немесе кабинетті меңгеру'], ['8 849 ₸, если назначены приказом', '8 849 ₸, бұйрықпен тағайындалса'], p => !p.nocat],
+  senior: [['Старшая или главная медсестра', 'Аға немесе бас мейіргер'], ['4 424 или 5 309 ₸', '4 424 немесе 5 309 ₸'], p => p.nurse],
+  comb: [['Совмещение, расширенная зона обслуживания', 'Қоса атқару, кеңейтілген қызмет аймағы'], ['До 50 % оклада по приказу', 'Бұйрық бойынша айлықақының 50 %-ына дейін']],
+  burn: [['Ожоговые больные', 'Күйік алған науқастар'], ['3 539 ₸, среднему медперсоналу', '3 539 ₸, орта медперсоналға'], p => p.mid],
+  kids: [['Дети с дефектами физического развития', 'Дене дамуында кемістігі бар балалар'], ['3 539 ₸, за диагностику, лечение, реабилитацию', '3 539 ₸, диагностика, емдеу, оңалту үшін']],
+  sk: [['Дифференцированная доплата', 'Сараланған қосымша ақы'], ['Решает комиссия больницы, сумму впишете сами', 'Аурухана комиссиясы шешеді, сомасын өзіңіз жазасыз']],
+  eco: [['Зона экологического бедствия', 'Экологиялық апат аймағы'], ['Приаралье, от 20 до 50 % оклада', 'Арал өңірі, айлықақының 20–50 %-ы']],
+  rad: [['Зона радиационного риска', 'Радиациялық қатер аймағы'], ['От {1} до {2} ₸', '{1} ₸-ден {2} ₸-ге дейін']],
+  other: [['Другая доплата или премия', 'Басқа қосымша ақы немесе сыйлықақы'], ['Больничный, замещение, госпиталь ветеранов: сумму впишете сами', 'Еңбекке жарамсыздық парағы, орнын басу, ардагерлер госпиталі: сомасын өзіңіз жазасыз']]
+};
+
+// Ответы медика. Пустая форма:
+const BLANK = {
+  pos: null, exp: null, cat: null, place: null, org: null, rate: '1', month: null, normDays: 0, sched: 'd', full: true, workedDays: '', weekH: '40',
+  harm: '0', nightHours: '', holHours: '', overHours: '', spec: true, infs: false, infsV: '4.5', vsmp: false, psx: false, psxV: '1', head: false, senior: false, seniorV: '0.25', comb: false, combV: '0.50', burn: false, kids: false, sk: false, skV: '', eco: false, ecoV: '0.30', rad: false, radV: '1.00', other: false, otherV: '',
+  tax: 'no', deduct: true, union: false, unionInf: false, debt: '', round1c: true,
+  vac: false, vSync: true, vStart: Cal.defStart(), vLen: '', vMonths: '12', vAvg: '', vPd: '', vWd: '', slip: '', stOrg: '', stDirector: '', stName: ''
+};
+
+const MON = [['январь', 'қаңтар'], ['февраль', 'ақпан'], ['март', 'наурыз'], ['апрель', 'сәуір'], ['май', 'мамыр'], ['июнь', 'маусым'], ['июль', 'шілде'], ['август', 'тамыз'], ['сентябрь', 'қыркүйек'], ['октябрь', 'қазан'], ['ноябрь', 'қараша'], ['декабрь', 'желтоқсан']];
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+// Следующий месяц, текущий и предыдущие: не меньше 11 и всегда до января 2026 года, чтобы оплаченные расчёты оставались. По умолчанию текущий
+L.month = [['Месяц расчёта', 'Есеп айы'], Array.from({ length: Math.max(13, (new Date().getFullYear() - 2026) * 12 + new Date().getMonth() + 2) }, (_, i) => { const d = new Date(), x = new Date(d.getFullYear(), d.getMonth() + 1 - i, 1), y = x.getFullYear(), m = x.getMonth(); return [y + '-' + m, cap(MON[m][0]) + ' ' + y, cap(MON[m][1]) + ' ' + y]; })];
+function setMonth(a, v) { a.month = v; const [y, m] = v.split('-').map(Number); a.normDays = Cal.norm(y, m); }
+const blank = () => { const a = Object.assign({}, BLANK); setMonth(a, L.month[1][1][0]); return a; };
+
+// Ответы хранятся только в этом браузере (см. Политику, п. 3.1). Имена и организация из заявления не сохраняются.
+const FORM_KEY = 'trm_form_s', PRIVATE = ['stOrg', 'stDirector', 'stName'];
+let A = blank();
+const UI = { big: false, err: false };
+function load() {
+  let s = null; try { s = JSON.parse(trfStore(FORM_KEY) || 'null'); } catch (e) {}
+  if (!s || !s.A) return;
+  UI.big = !!s.big;
+  Object.keys(BLANK).forEach(k => {
+    const v = s.A[k]; if (v == null || (k !== 'normDays' && typeof v !== typeof (BLANK[k] == null ? '' : BLANK[k]))) return;
+    if (L[k] && !L[k][1].some(o => o[0] === v)) return;
+    A[k] = v;
+  });
+  if (A.month !== s.A.month) setMonth(A, A.month);
+}
+function keep() { const a = Object.assign({}, A); PRIVATE.forEach(k => delete a[k]); trfStore(FORM_KEY, JSON.stringify({ A: a, big: UI.big })); }
+const isBlank = () => { const b = blank(); return Object.keys(b).every(k => A[k] === b[k]); };
+
+// Без этих ответов посчитать нельзя. Категории нет у резидента, специалиста лаборатории и регистратора.
+const NEED = [['pos', 'должность', 'лауазым'], ['exp', 'стаж', 'өтіл'], ['cat', 'категорию', 'санат'], ['place', 'город или село', 'қала немесе ауыл'], ['org', 'тип организации', 'ұйым түрі'], ['rate', 'ставку', 'мөлшерлеме']];
+const missing = () => { const P = POS[A.pos] || {}; return NEED.filter(([k]) => k === 'rate' ? !(numOf(A.rate) > 0) : k === 'cat' ? !P.nocat && !A.cat : !A[k]); };
+const result = () => missing().length ? null : calcPay(A);
+
+// =========================================================================
+// НАДПИСИ И ПОЛЯ
+// =========================================================================
+const ru = n => String(n).replace('.', ',');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const nbsp = s => String(s).replace(/(\d) (?=[\d₸%]|ч(?![а-яё])|сағ(?![а-яё]))/g, '$1 ');
+const plural = (n, a, b, c) => { const m = Math.abs(n) % 100, k = m % 10; return m > 10 && m < 20 ? c : k === 1 ? a : k > 1 && k < 5 ? b : c; };
+const fmt = v => ((Number.isInteger(v) ? v.toLocaleString('ru-RU') : v.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })) + ' ₸').replace(/ /g, ' ');
+const M = (id, v, minus) => `<span class="m" data-m="${esc(id)}">${minus && v ? '− ' : ''}${fmt(v)}</span>`;
+const monthOf = () => { const [y, m] = A.month.split('-').map(Number); return t(MON[m][0] + ' ' + y + ' года', y + ' жылғы ' + MON[m][1] + ' айы'); };
+
+const title = k => t(L[k][0][0], L[k][0][1]);
+const val = k => {
+  if (k === 'workedDays' && A.full) return normOf(A);
+  if (k === 'vPd') return A.vPd || vacDays(A).pr.days;
+  if (k === 'vWd') return A.vWd || vacDays(A).lv.wd;
+  if (k === 'vLen') return A.vLen || vacLen(A);
+  return A[k];
+};
+const ERR = { pos: ['Выберите должность', 'Лауазымды таңдаңыз'], exp: ['Выберите стаж', 'Өтілді таңдаңыз'], cat: ['Выберите категорию', 'Санатты таңдаңыз'], place: ['Выберите город или село', 'Қала немесе ауылды таңдаңыз'], org: ['Выберите тип или «Не знаю»', 'Түрін немесе «Білмеймін» дегенді таңдаңыз'], rate: ['Укажите ставку', 'Мөлшерлемені көрсетіңіз'] };
+const isBad = k => UI.err && missing().some(m => m[0] === k);
+const inv = k => isBad(k) ? ' aria-invalid="true"' : '';
+const named = n => n ? ` aria-label="${n}"` : '';
+const opts = (k, list) => list.map(o => `<option value="${o[0]}"${A[k] === o[0] ? ' selected' : ''}>${nbsp(t(o[1], o[2]))}</option>`).join('');
+const sel = (k, name) => `<span class="sel"><select id="${k}" data-k="${k}"${named(name)}${inv(k)}>${A[k] == null ? `<option value="" selected disabled>${t('Выберите', 'Таңдаңыз')}</option>` : ''}${k === 'pos' ? GROUPS.map((g, i) => `<optgroup label="${t(g[0], g[1])}">${opts(k, L.pos[1].filter(o => POS[o[0]].g === i))}</optgroup>`).join('') : opts(k, L[k][1])}</select></span>`;
+const num = (k, step = 1, name = '', ph = '0') => `<span class="num"><button type="button" data-step="${k}:-${step}" aria-label="${t('Уменьшить', 'Азайту')}">−</button><input type="text" id="${k}" data-k="${k}" inputmode="decimal" autocomplete="off" placeholder="${ph}" value="${esc(ru(val(k)))}"${named(name)}${inv(k)}><button type="button" data-step="${k}:${step}" aria-label="${t('Увеличить', 'Көбейту')}">+</button></span>`;
+const money = (k, name = '') => `<span class="num tg"><input type="text" id="${k}" data-k="${k}" inputmode="decimal" autocomplete="off" placeholder="0" value="${esc(ru(A[k]))}"${named(name)}><i>₸</i></span>`;
+const txt = (k, ph = '') => `<input type="text" class="txt" id="${k}" data-k="${k}" value="${esc(A[k])}" placeholder="${esc(ph)}" autocomplete="off">`;
+const date = k => `<input class="txt" type="date" id="${k}" data-k="${k}" value="${esc(A[k])}">`;
+const fld = (k, label, control, hint = '', cls = '') => `<div class="f ${cls}${isBad(k) ? ' err' : ''}"><label for="${k}">${label}</label>${control}<p class="h${isBad(k) ? ' bad' : ''}" id="h-${k}">${isBad(k) ? t(ERR[k][0], ERR[k][1]) : hint}</p></div>`;
+const fsel = (k, hint, cls) => fld(k, title(k), sel(k), hint, cls);
+const chk = (k, name, note) => `<label class="chk"><input type="checkbox" id="c-${k}" data-k="${k}"${A[k] ? ' checked' : ''}><span class="bx" aria-hidden="true"></span><span><span class="ct">${name}</span>${note ? `<span class="cs">${nbsp(note)}</span>` : ''}</span></label>`;
+const btn = (name, attr, cls = '') => `<button type="button" class="btn ${cls}" ${attr}>${name}</button>`;
+const link = (name, attr) => `<button type="button" class="lnk" ${attr}>${name}</button>`;
+const ext = (name, href, cls = '') => `<a href="${href}" target="_blank" rel="noopener"${cls ? ` class="${cls}"` : ''}>${name}</a>`;
+// Поле, которое появляется вместе с отмеченной доплатой
+const extra = k => {
+  if (k === 'other' || k === 'sk') { const n = t('Сумма в месяц', 'Айлық сома'); return [n, money(k + 'V', n)]; }
+  return L[k + 'V'] ? [title(k + 'V'), sel(k + 'V', title(k + 'V'))] : null;
+};
+const ico = (p, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC = { ok: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', doc: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>' };
+
+// Кого включает должность из списка
+const POS_HINT = {
+  spec: ['Кардиолог, невролог, педиатр, пульмонолог, инфекционист, реабилитолог и другие', 'Кардиолог, невролог, педиатр, пульмонолог, инфекционист, реабилитолог және басқалар'],
+  clin: ['Врач-фармаколог. По реестру это врач: коэффициент и категория врачебные', 'Дәрігер-фармаколог. Тізілім бойынша бұл — дәрігер: коэффициенті мен санаты дәрігерлік'],
+  er: ['Дежурный хирург или травматолог: выберите свою специальность', 'Кезекші хирург немесе травматолог болсаңыз, өз мамандығыңызды таңдаңыз'],
+  surg: ['Общий, абдоминальный, торакальный, челюстно-лицевой, пластический хирург, уролог, проктолог, онколог-хирург, маммолог, комбустиолог, офтальмолог, ЛОР', 'Жалпы, абдоминалдық, торакалдық, жақ-бет, пластикалық хирург, уролог, проктолог, онколог-хирург, маммолог, комбустиолог, офтальмолог, ЛОР'],
+  neuro: ['В высокоспециализированном отделении отметьте это ниже', 'Жоғары мамандандырылған бөлімшеде болса, төменде белгілеңіз'],
+  angio: ['В высокоспециализированном отделении отметьте это ниже', 'Жоғары мамандандырылған бөлімшеде болса, төменде белгілеңіз'],
+  pat: ['Доплата положена, если сами проводите вскрытия', 'Мәйітті ашуды өзіңіз жүргізсеңіз, қосымша ақы тиесілі'],
+  npal: ['В хирургии, реанимации, травматологии выберите сестру этого отделения', 'Хирургия, реанимация, травматология болса, сол бөлімшенің мейіргерін таңдаңыз'],
+  nproc: ['В хирургии, реанимации, травматологии выберите сестру этого отделения', 'Хирургия, реанимация, травматология болса, сол бөлімшенің мейіргерін таңдаңыз'],
+  nicu: ['Палаты интенсивной терапии и реанимации', 'Қарқынды терапия және реанимация палаталары'],
+  npr: ['С высшим сестринским образованием', 'Жоғары мейіргерлік білімі бар'],
+  cfarm: ['Он же клинический провизор: коэффициент провизора, не врача', 'Клиникалық провизор да осы: коэффициенті провизордікі, дәрігердікі емес'],
+  prov: ['Высшее фармацевтическое образование', 'Жоғары фармацевтикалық білім'],
+  farm: ['Среднее фармацевтическое образование', 'Орта фармацевтикалық білім'],
+  slab: ['Высшее немедицинское образование', 'Жоғары медициналық емес білім']
+};
+const posHint = () => { const h = POS_HINT[A.pos]; return h ? t(h[0], h[1]) : ''; };
+const weekHint = () => { const w = weekLaw(A); return w === '40' ? t('По ней считается цена часа', 'Сағат бағасы соған қарай есептеледі') : t(`По списку вредных работ положено не больше ${w} часов`, `Зиянды жұмыстар тізімі бойынша ${w} сағаттан аспауға тиіс`); };
+const dayHint = () => {
+  const n = normOf(A), over = Math.round((numOf(A.workedDays) - n) * 100) / 100;
+  if (A.sched === 'h') return !A.full && over > 0 ? `<span class="bad">${t(`Больше нормы на ${ru(over)} ч. Впишите их в «Часы сверх нормы».`, `Нормадан ${ru(over)} сағ артық. Оларды «Нормадан тыс сағаттар» жолына жазыңыз.`)}</span>` : `${t('Норма месяца, часов:', 'Айдың нормасы, сағат:')} ${ru(n)}`;
+  return !A.full && over > 0 ? `<span class="bad">${t('Больше, чем рабочих дней:', 'Жұмыс күнінен көп:')} ${ru(n)}</span>` : `${t('Рабочих дней в месяце:', 'Айдағы жұмыс күні:')} ${ru(n)}`;
+};
+// Подсказки из календаря пятидневки
+const vacHint = {
+  vStart: () => {
+    const { lv } = vacDays(A), far = lv.S.getFullYear() < 2025 || lv.E.getFullYear() > 2027;
+    return `${t(`По ${Cal.dmy(lv.E)} включительно.`, `${Cal.dmy(lv.E)} қоса алғанда.`)}${lv.ex.length ? ' ' + t('Продлён на праздники: ', 'Мерекелерге ұзартылды: ') + lv.ex.map(Cal.dmy).join(', ') + '.' : ''}${far ? ' ' + t('Календарь есть на 2025–2027 годы, для других лет праздники посчитаны приблизительно.', 'Күнтізбе 2025–2027 жылдарға бар, басқа жылдардың мерекелері шамамен есептелді.') : ''}`;
+  },
+  vLen: () => { const d = harmDays(A); return t(`30 основных${d ? ` и ${d} за вредность` : ''}, в колдоговоре может быть больше`, `30 негізгі${d ? ` және зияндылық үшін ${d}` : ''}, ұжымдық шартта көбірек болуы мүмкін`); },
+  vPd: () => { const { pr } = vacDays(A); return t(`По календарю ${pr.a === pr.b ? pr.a : pr.a + '–' + pr.b}: ${pr.days}`, `Күнтізбе бойынша ${pr.a === pr.b ? pr.a : pr.a + '–' + pr.b}: ${pr.days}`); },
+  vWd: () => t(`По календарю: ${vacDays(A).lv.wd}`, `Күнтізбе бойынша: ${vacDays(A).lv.wd}`)
+};
+
+// =========================================================================
+// ШАПКА, ВОПРОСЫ, ПОДВАЛ
+// =========================================================================
+const mark = '<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8"/><path d="M20 10v20M10 20h20" fill="none" stroke="#fff" stroke-width="6"/></svg>';
+const bar = () => `<div class="tst"><p>${t('Проверочная версия для медиков. Всё открыто, платить не нужно.', 'Медиктерге арналған тексеру нұсқасы. Бәрі ашық, төлеудің қажеті жоқ.')} ${ext(t('Сообщить об ошибке', 'Қате туралы хабарлау'), reportUrl(false))}</p></div>`;
+const header = () => `<header class="hd"><div class="in"><button type="button" class="logo" data-go="form">${mark}<span><b>${t('Тарификатор медика', 'Медик тарификаторы')}</b><small>${t('Зарплата в больницах, 2026–2027 годы', 'Ауруханалардағы жалақы, 2026–2027 жылдар')}</small></span></button>
+  <nav aria-label="${t('Разделы', 'Бөлімдер')}">${link(t('Расчёт', 'Есептеу'), 'data-go="form"')}${link(t('Вопросы и ответы', 'Сұрақ-жауап'), 'data-to="faq"')}${link(t('Контакты', 'Байланыс'), 'data-to="ft"')}</nav>
+  <div class="ht"><button type="button" class="aa" data-act="big" aria-pressed="${UI.big}"><span aria-hidden="true">Аа</span> ${t('Крупный текст', 'Ірі мәтін')}</button><span class="lang" role="group" aria-label="Тіл / Язык"><button type="button" lang="ru" data-lang="ru" aria-pressed="${TRF_LANG === 'ru'}">Рус</button><button type="button" lang="kk" data-lang="kk" aria-pressed="${TRF_LANG === 'kk'}">Қаз</button></span></div></div></header>`;
+
+const FAQ = [
+  ['По каким правилам считается зарплата в больнице?', 'По постановлению Правительства РК от 31 декабря 2015 года № 1193: оклад по коэффициенту из приложения 2, доплаты по приложениям 5 и 18. Базовый должностной оклад (БДО) 17 697 ₸. Для врачей коэффициент умножают ещё на 3,42, для медсестёр, акушерок, провизоров, фармацевтов и лаборантов на 2,34.',
+    'Ауруханадағы жалақы қандай ережелер бойынша есептеледі?', 'ҚР Үкіметінің 2015 жылғы 31 желтоқсандағы № 1193 қаулысы бойынша: айлықақы 2-қосымшадағы коэффициентпен, қосымша ақылар 5 және 18-қосымшалар бойынша. Базалық лауазымдық айлықақы (БЛА) 17 697 ₸. Дәрігерлер үшін коэффициент тағы 3,42-ге, мейіргерлер, акушерлер, провизорлар, фармацевтер мен зертханашылар үшін 2,34-ке көбейтіледі.'],
+  ['Моя больница на ПХВ. Расчёт подходит?', 'Да. Приказ Минздрава № ҚР ДСМ-213/2020 велит предприятиям на праве хозяйственного ведения считать оклад по тем же коэффициентам. Отраслевое соглашение на 2026–2028 годы (п. 5.4) запрещает платить ниже постановления № 1193. Платить больше можно: у предприятия бывает свой повышающий коэффициент. Поэтому листок бывает больше расчёта, и заявление просит бухгалтерию назвать основание каждой суммы.',
+    'Менің ауруханам ШЖҚ-да. Есеп жарай ма?', 'Иә. Денсаулық сақтау министрлігінің № ҚР ДСМ-213/2020 бұйрығы шаруашылық жүргізу құқығындағы кәсіпорындарға айлықақыны сол коэффициенттермен есептеуді тапсырады. 2026–2028 жылдарға арналған салалық келісім (5.4-тармақ) № 1193 қаулыдан төмен төлеуге жол бермейді. Көбірек төлеуге болады: кәсіпорынның өз арттыру коэффициенті болуы мүмкін. Сондықтан парақ есептен көп болуы мүмкін, ал өтініш бухгалтериядан әр соманың негізін атауды сұрайды.'],
+  ['Я клинический фармаколог. Что мне положено?', 'По реестру должностей клинический фармаколог считается врачом: врачебный коэффициент по стажу и категории, ещё × 3,42, 10 % за особые условия и доплата за вредность, если вы работаете в таком отделении. В перечне доплат за психоэмоциональную нагрузку этой должности нет. Клинический фармацевт (провизор) считается иначе: коэффициент провизора и × 2,34.',
+    'Мен клиникалық фармакологпын. Маған не тиесілі?', 'Лауазымдар тізілімі бойынша клиникалық фармаколог — дәрігер: өтіл мен санатқа қарай дәрігерлік коэффициент, тағы × 3,42, ерекше жағдайлар үшін 10 % және зиянды бөлімшеде жұмыс істесеңіз, зияндылық үшін қосымша ақы. Психоэмоционалдық жүктеме үшін қосымша ақы тізбесінде бұл лауазым жоқ. Клиникалық фармацевт (провизор) басқаша есептеледі: провизор коэффициенті және × 2,34.'],
+  ['Какой стаж указывать?', 'Весь стаж по специальности, а не только на нынешней должности. Врачу засчитывают работу на врачебных должностях, резидентуру, клиническую ординатуру и курсы повышения квалификации. Среднему медперсоналу засчитывают всю работу на таких должностях. Отпуск по уходу за ребёнком тоже входит. Так сказано в приказе № 685 от 2 августа 2016 года. Стаж устанавливает комиссия организации, её протокол хранится в кадровой службе.',
+    'Қандай өтілді көрсету керек?', 'Тек қазіргі лауазымдағы емес, мамандық бойынша бүкіл өтілді. Дәрігерге дәрігерлік лауазымдардағы жұмыс, резидентура, клиникалық ординатура және біліктілікті арттыру курстары есептеледі. Орта медперсоналға осындай лауазымдардағы бүкіл жұмыс есептеледі. Бала күтіміне байланысты демалыс та кіреді. Бұл 2016 жылғы 2 тамыздағы № 685 бұйрықта айтылған. Өтілді ұйымның комиссиясы белгілейді, оның хаттамасы кадр қызметінде сақталады.'],
+  ['Как оплачивают ночные смены и дежурства?', 'За каждый час с 22 до 6 доплачивают не меньше 50 % часовой ставки, за каждый час в выходной или праздник ещё 50 %. Если совпало, платят обе доплаты. Часы сверх нормы оплачивают не меньше чем в полуторном размере. Дежурства оплачивают за отработанное время по этим же правилам (Трудовой кодекс, статьи 108–110; приказ Минздрава № 857). При учёте за квартал или год больница считает часы сверх нормы в конце периода.',
+    'Түнгі ауысым мен кезекшілік қалай төленеді?', '22-ден 6-ға дейінгі әр сағат үшін сағаттық мөлшерлеменің кемінде 50 %-ы, демалыс немесе мереке күніндегі әр сағат үшін тағы 50 % қосылады. Екеуі сәйкес келсе, екі қосымша ақы да төленеді. Нормадан тыс сағаттар кемінде бір жарым есе төленеді. Кезекшілік жұмыс істелген уақытқа осы ережелермен төленеді (Еңбек кодексі, 108–110-баптар; Денсаулық сақтау министрлігінің № 857 бұйрығы). Есеп тоқсанға немесе жылға жүргізілсе, аурухана нормадан тыс сағаттарды кезең соңында есептейді.'],
+  ['Почему у меня нет доплаты за психоэмоциональную нагрузку?', 'В больнице она положена не всем. В перечне названы хирургические врачи, акушеры-гинекологи, анестезиологи, неонатологи, эндоскописты, трансфузиологи, гематологи, химиотерапевты и патологоанатомы. Из среднего персонала: операционные сёстры, анестезистки, сёстры интенсивной терапии, новорождённых, травматологии, хирургии и химиотерапии, акушерки родильных отделений. Если в вашем приказе эта доплата есть, отметьте её в форме.',
+    'Неге маған психоэмоционалдық жүктеме үшін қосымша ақы жоқ?', 'Ауруханада ол бәріне бірдей тиесілі емес. Тізбеде хирургиялық дәрігерлер, акушер-гинекологтар, анестезиологтар, неонатологтар, эндоскопистер, трансфузиологтар, гематологтар, химиотерапевтер және патологоанатомдар аталған. Орта персоналдан: операция мейіргерлері, анестезистер, қарқынды терапия, жаңа туған нәрестелер, травматология, хирургия және химиотерапия мейіргерлері, босандыру бөлімшелерінің акушерлері. Бұйрығыңызда бұл қосымша ақы болса, нысанда белгілеңіз.'],
+  ['Я работаю в инфекционной больнице. Какая доплата положена?', 'С января 2026 года работникам инфекционной службы платят доплату за особые условия труда: врачам детской службы 540 % БДО, врачам взрослой 450 %, среднему медперсоналу 350 %. Врач может быть любой специальности, не только инфекционист (отраслевое соглашение, п. 5.5). На полную ставку это 95 564, 79 637 и 61 940 ₸. Отметьте в форме «Инфекционная служба». Доплата за вредность 20 % при этом остаётся. Её ввело постановление № 1131 от 23 декабря 2025 года. Его текст не опубликован, поэтому размеры взяты из сообщений Минздрава.',
+    'Мен инфекциялық ауруханада жұмыс істеймін. Қандай қосымша ақы тиесілі?', '2026 жылғы қаңтардан бастап инфекциялық қызмет қызметкерлеріне ерекше еңбек жағдайлары үшін қосымша ақы төленеді: балалар қызметінің дәрігерлеріне БЛА 540 %, ересектер қызметінің дәрігерлеріне 450 %, орта медперсоналға 350 %. Дәрігердің мамандығы кез келген болуы мүмкін, тек инфекционист емес (салалық келісім, 5.5-тармақ). Толық мөлшерлемеге бұл — 95 564, 79 637 және 61 940 ₸. Нысанда «Инфекциялық қызмет» дегенді белгілеңіз. Зияндылық үшін 20 % қосымша ақы сақталады. Оны 2025 жылғы 23 желтоқсандағы № 1131 қаулы енгізді. Оның мәтіні жарияланбаған, сондықтан мөлшерлері Денсаулық сақтау министрлігінің хабарламаларынан алынды.'],
+  ['Как проверить свой расчётный листок?', 'Заполните форму и нажмите «Посчитать». Впишите рядом «Начислено» из листка: сразу видно, совпадает ли сумма. Разбор показывает сумму и основание каждой строки и подсказывает, где искать расхождение. Работодатель обязан каждый месяц сообщать вам состав зарплаты на бумаге или в электронном виде (Трудовой кодекс, статья 113).',
+    'Өз есеп парағымды қалай тексеремін?', 'Нысанды толтырып, «Есептеу» түймесін басыңыз. Қасына парақтағы «Есептелді» сомасын жазыңыз: сәйкес келетіні бірден көрінеді. Талдау әр жолдың сомасы мен негізін көрсетеді және айырманы қайдан іздеу керегін айтады. Жұмыс беруші жалақының құрамын ай сайын қағаз немесе электрондық түрде хабарлауға міндетті (Еңбек кодексі, 113-бап).'],
+  ['Начислили меньше. Что делать?', 'Скачайте заявление. В нём уже будут ваши начисления со ссылкой на пункт постановления. Впишите имя, подпишите и передайте руководителю, второй экземпляр с отметкой о приёме оставьте себе.',
+    'Аз есептелген. Не істеу керек?', 'Өтінішті жүктеп алыңыз. Онда есептелген сомаларыңыз қаулы тармағына сілтемемен дайын тұрады. Аты-жөніңізді жазып, қол қойып, басшыға тапсырыңыз, қабылданғаны белгіленген екінші данасын өзіңізде қалдырыңыз.'],
+  ['Подходит ли сервис поликлиникам, скорой и частным клиникам?', 'Для поликлиник и амбулаторий есть <a href="index.html">отдельная страница</a>: там другие доплаты. Скорую помощь, санитарок и руководителей больниц сервис пока не считает. Если вы врач и заведуете отделением, отметьте это в доплатах. Частные клиники по постановлению № 1193 платить не обязаны.',
+    'Сервис емханаларға, жедел жәрдемге және жеке клиникаларға жарай ма?', 'Емханалар мен амбулаторияларға <a href="index.html">бөлек бет</a> бар: онда қосымша ақылар басқа. Жедел жәрдемді, санитарларды және аурухана басшыларын сервис әзірге есептемейді. Дәрігер болып, бөлімше меңгерсеңіз, оны қосымша ақыларда белгілеңіз. Жеке клиникалар № 1193 қаулы бойынша төлеуге міндетті емес.'],
+  ['Куда попадают мои данные?', 'Никуда. Расчёт идёт в вашем телефоне или компьютере, на сервер ничего не отправляется. Ответы хранятся только в этом браузере, их стирает кнопка «Очистить форму». Имя и организация из заявления не сохраняются. Сообщение об ошибке уходит в WhatsApp, только если вы сами его отправите.',
+    'Менің деректерім қайда кетеді?', 'Ешқайда. Есеп телефоныңызда немесе компьютеріңізде жүргізіледі, серверге ештеңе жіберілмейді. Жауаптар тек осы браузерде сақталады, оларды «Форманы тазалау» түймесі өшіреді. Өтініштегі аты-жөн мен ұйым атауы сақталмайды. Қате туралы хабарлама оны өзіңіз жіберсеңіз ғана WhatsApp-қа кетеді.']];
+const faq = () => `<section class="faq" id="faq"><h2>${t('Вопросы и ответы', 'Сұрақтар мен жауаптар')}</h2>${FAQ.map(q => `<details><summary>${t(q[0], q[2])}</summary><p>${nbsp(t(q[1], q[3]))}</p></details>`).join('')}</section>`;
+const footer = () => `<footer class="ft" id="ft"><div class="in"><div><b>${t('Тарификатор медика', 'Медик тарификаторы')}</b><p>${t('Расчёт по постановлению № 1193. Негосударственный сервис.', '№ 1193 қаулы бойынша есеп. Мемлекеттік емес сервис.')}</p></div><div><b>${t('Вопросы и ошибки', 'Сұрақтар мен қателер')}</b><p>WhatsApp ${ext('+7 707 405 98 55', reportUrl(false))}</p></div></div></footer>`;
+
+// =========================================================================
+// ДВА ШАГА: заполнение, результат
+// =========================================================================
+const STEPS = [['form', 'Заполнение данных', 'Деректерді толтыру'], ['result', 'Сумма, разбор, заявление', 'Сома, талдау, өтініш']];
+const steps = cur => {
+  const at = STEPS.findIndex(s => s[0] === cur), full = !missing().length;
+  const done = [cur !== 'form' && full, false], can = [true, full];
+  const name = s => t(s[1], s[2]);
+  return `<ol class="steps">${STEPS.map((s, i) => `<li class="${i === at ? 'now' : done[i] ? 'done' : ''}"${i === at ? ' aria-current="step"' : ''}><i aria-hidden="true">${done[i] && i !== at ? ico(IC.ok, 18) : ''}</i>${can[i] && i !== at ? link(name(s), `data-go="${s[0]}"`) : `<span>${name(s)}</span>`}</li>`).join('')}</ol>`;
+};
+const totals = r => `<dl class="tot"><div class="net"><dt>${t('К выплате на руки', 'Қолға берілетіні')}</dt><dd>${M('net', r.net)}</dd></div><div><dt>${t('Начислено', 'Есептелді')}</dt><dd>${M('gross', r.gross)}</dd></div><div><dt>${t('Удержано', 'Ұсталды')}</dt><dd>${M('ded', r.ded + r.debt, 1)}</dd></div></dl>`;
+
+function side(cur) {
+  const r = result(), m = missing();
+  let body;
+  if (cur !== 'form') body = btn(t('Изменить данные', 'Деректерді өзгерту'), 'data-go="form"', 'wide alt');
+  else {
+    body = r ? totals(r) + btn(t('К результату и документам', 'Нәтиже мен құжаттарға'), 'data-go="result"', 'wide') :
+      `${m.length && m.length < NEED.length ? `<p class="left">${t('Осталось указать:', 'Әлі көрсетілмеген:')} ${m.map(x => t(x[1], x[2])).join(', ')}</p>` : ''}${btn(t('Посчитать', 'Есептеу'), 'data-act="submit"', 'wide')}`;
+    if (!isBlank()) body += link(t('Очистить форму', 'Форманы тазалау'), 'data-act="clear"');
+  }
+  return `<aside class="side"><section class="card"><h2>${t('Шаги', 'Қадамдар')}</h2>${steps(cur)}${body}</section></aside>`;
+}
+
+const xnote = k => t(X[k][1][0], X[k][1][1]).replace(/\{(\d+)\}/g, (_, n) => String(n * normsOf(A.month).MRP).replace(/\B(?=(\d{3})+$)/g, ' '));
+const xrow = k => { const e = A[k] && extra(k); return `<div class="xr">${chk(k, t(X[k][0][0], X[k][0][1]), xnote(k))}${e ? `<div class="more"><span class="ml">${e[0]}</span>${e[1]}</div>` : ''}</div>`; };
+const vacForm = () => `<div class="g6">${fld('vStart', t('Первый день отпуска', 'Демалыстың бірінші күні'), date('vStart'), vacHint.vStart(), 's3')}${fld('vLen', t('Дней отпуска, календарных', 'Демалыс күндері, күнтізбелік'), num('vLen'), vacHint.vLen(), 's3')}${fld('vMonths', t('Отработано месяцев из 12', 'Жұмыс істеген айлар (12-ден)'), num('vMonths'), '', 's3')}<div class="f s3"><label${A.vSync ? '' : ' for="vAvg"'}>${t('Средняя зарплата в месяц', 'Айлық орташа жалақы')}</label>${A.vSync ? `<p class="auto">${t('Из этого расчёта', 'Осы есептен алынады')}</p>` : money('vAvg')}<p class="h">${A.vSync ? link(t('Указать свою сумму', 'Өз сомамды көрсету'), 'data-act="vown"') : link(t('Взять из этого расчёта', 'Осы есептен алу'), 'data-act="vsync"')}</p></div></div>
+  <details class="adv" id="vadv"><summary>${t('Рабочие дни для отпускных', 'Демалыс ақысына арналған жұмыс күндері')}</summary><div class="g6">${fld('vPd', t('В расчётном периоде', 'Есеп айырысу кезеңінде'), num('vPd'), vacHint.vPd(), 's3')}${fld('vWd', t('В отпуске', 'Демалыста'), num('vWd'), vacHint.vWd(), 's3')}</div></details>`;
+
+// Поликлиники и больницы считаются на разных страницах
+const places = () => `<nav class="sw" aria-label="${t('Где вы работаете', 'Қайда жұмыс істейсіз')}"><a href="index.html">${t('Поликлиника', 'Емхана')}</a><b aria-current="page">${t('Больница', 'Аурухана')}</b></nav>`;
+const viewForm = () => { const P = POS[A.pos] || {}, hrs = A.sched === 'h'; return `<div class="ttl"><h1>${t('Расчёт зарплаты медика больницы и заявление на перерасчёт', 'Аурухана медигінің жалақысын есептеу және қайта есептеуге өтініш')}</h1><p>${t('Укажите должность, стаж и категорию. Сервис посчитает сумму по нормам, покажет, за что начислена каждая строка, и подготовит заявление, если начислили меньше. Для врачей, медсестёр, провизоров и лаборантов государственных больниц.', 'Лауазымды, өтілді және санатты көрсетіңіз. Сервис соманы нормалар бойынша есептейді, әр жолдың не үшін есептелгенін көрсетеді және аз есептелген болса, өтініш дайындайды. Мемлекеттік ауруханалардың дәрігерлеріне, мейіргерлеріне, провизорлары мен зертханашыларына арналған.')}</p>${places()}</div>
+  <section class="card"><h2>${t('Должность и ставка', 'Лауазым және мөлшерлеме')}</h2><div class="g6">
+    ${fsel('pos', posHint(), 's3')}${fsel('exp', P.reg === 'B2' ? t('Вся работа врачом и резидентура, не только в этой должности', 'Дәрігер болып істеген бүкіл уақыт пен резидентура, тек осы лауазымда емес') : t('Весь стаж по медицинской или фармацевтической специальности', 'Медициналық немесе фармацевтикалық мамандық бойынша бүкіл өтіл'), 's3')}${P.nocat ? '' : fsel('cat', '', 's3')}
+    ${fsel('place', t('По адресу больницы', 'Аурухананың мекенжайы бойынша'), 's3')}${fsel('org', t('Написано в полном названии, трудовом договоре', 'Толық атауында, еңбек шартында жазылған'), 's3')}${fld('rate', t('Ставка', 'Мөлшерлеме'), num('rate', 0.25), t('Полная ставка 1', 'Толық мөлшерлеме 1'), 's3')}</div></section>
+  <section class="card"><h2>${t('Время работы', 'Жұмыс уақыты')}</h2><div class="g6">
+    ${fsel('month', '', 's3')}${fsel('sched', hrs ? '' : t('В листке «Оклад по часам»? Выберите расчёт по часам', 'Парақта «Сағат бойынша айлықақы» ма? Сағатпен есептеуді таңдаңыз'), 's3')}${fsel('weekH', weekHint(), 's3')}${fld('workedDays', hrs ? t('Отработано часов по графику', 'Кесте бойынша жұмыс істелген сағат') : t('Отработано дней', 'Жұмыс істелген күн'), num('workedDays'), dayHint(), 's3')}
+    ${fld('nightHours', t('Ночные часы', 'Түнгі сағаттар'), num('nightHours'), t('С 22 до 6, доплата 50 %', '22-ден 6-ға дейін, қосымша ақы 50 %'), 's2')}${fld('holHours', t('Выходные и праздничные', 'Демалыс және мереке'), num('holHours'), t('Часы по графику, доплата 50 %', 'Кесте бойынша сағаттар, қосымша ақы 50 %'), 's2')}${fld('overHours', t('Часы сверх нормы', 'Нормадан тыс сағаттар'), num('overHours'), t('Сверхурочные и дежурства, оплата в 1,5 раза', 'Үстеме жұмыс пен кезекшілік, 1,5 есе төленеді'), 's2')}</div></section>
+  <section class="card"><h2>${t('Доплаты', 'Қосымша ақылар')}</h2>${A.pos ? `<p class="lead">${P.psn ? t('Доплата за психоэмоциональную нагрузку положена по вашей должности, она уже в расчёте.', 'Психоэмоционалдық жүктеме үшін қосымша ақы сіздің лауазымыңызға тиесілі, ол есепте бар.') : t('В перечне доплат за психоэмоциональную нагрузку этой должности нет, поэтому в расчёт она не входит.', 'Психоэмоционалдық жүктеме үшін қосымша ақы тізбесінде бұл лауазым жоқ, сондықтан ол есепке кірмейді.')}</p>` : ''}<div class="g6">
+    ${fsel('harm', P.harm && A.harm === P.harm ? t('Подставлено по должности, проверьте', 'Лауазым бойынша қойылды, тексеріңіз') : A.harm === 'inf' && X.infs[2](P) && !A.infs ? t('Работаете в инфекционной службе? Отметьте ниже и доплату за неё', 'Инфекциялық қызметте жұмыс істейсіз бе? Төменде сол үшін қосымша ақыны да белгілеңіз') : t('Выберите, если работаете в таком отделении', 'Осындай бөлімшеде жұмыс істесеңіз, таңдаңыз'), 's6')}</div>
+    <h3>${t('Отметьте, что ещё относится к вам', 'Өзіңізге қатысты басқаларын белгілеңіз')}</h3><div class="xs">${Object.keys(X).filter(k => !X[k][2] || X[k][2](P)).map(xrow).join('')}</div></section>
+  <section class="card"><h2>${t('Удержания', 'Ұсталымдар')}</h2><div class="g6">${fsel('tax', A.tax === 'no' ? t('Удерживают ОПВ, ВОСМС и ИПН', 'МЗЖ, МӘМС және ЖТС ұсталады') : t('ОПВ и ВОСМС не удерживают', 'МЗЖ мен МӘМС ұсталмайды'), 's3')}${fld('debt', t('Долг или аванс с прошлого месяца', 'Өткен айдан берешек немесе аванс'), money('debt'), '', 's3')}</div>
+    <div class="xs"><div class="xr">${chk('deduct', t('Есть заявление на налоговый вычет', 'Салық шегеріміне өтініш бар'), t('30 МРП, по основному месту работы', '30 АЕК, негізгі жұмыс орны бойынша'))}</div><div class="xr">${chk('union', t('Состою в профсоюзе', 'Кәсіподақ мүшесімін'), t('Удерживают 1 %', '1 % ұсталады'))}</div>${A.union && has(A, 'infs') ? `<div class="xr">${chk('unionInf', t('Взнос без доплаты за инфекционную службу', 'Жарна инфекциялық қызмет үшін қосымша ақысыз'), t('Отметьте, если 1 % в листке меньше', 'Парақта 1 % аз болса, белгілеңіз'))}</div>` : ''}</div>
+    <details class="adv" id="adv"><summary>${t('Настройки как в 1С', '1С-тегідей баптаулар')}</summary><div class="g6">${fld('normDays', t('Рабочих дней в месяце', 'Айдағы жұмыс күндері'), num('normDays'), t('По календарю пятидневки', 'Бес күндік күнтізбе бойынша'), 's3')}</div>${chk('round1c', t('Округлять каждую строку до 1 ₸', 'Әр жолды 1 ₸-ге дейін дөңгелектеу'))}</details></section>
+  <section class="card">${chk('vac', t('Рассчитать отпускные и пособие на оздоровление', 'Демалыс ақысы мен сауықтыру жәрдемақысын есептеу'), t('Медикам больниц положено от 12 до 30 дней отпуска за вредность сверх основного', 'Аурухана медиктеріне негізгі демалысқа қоса зияндылық үшін 12-ден 30 күнге дейін тиесілі'))}${A.vac ? vacForm() : ''}</section>`; };
+
+const lawTag = l => lawOf(l) ? `<small class="law">${nbsp(lawOf(l))}</small>` : '';
+const payTable = r => `<table class="pay"><thead><tr><th>${t('Начислено', 'Есептелді')}</th><th>${t('Сумма', 'Сома')}</th></tr></thead><tbody>${r.lines.filter(l => l.type === 'add').map(l => `<tr><td>${nbsp(l.short)}${lawTag(l)}</td><td>${M(l.label, l.val)}</td></tr>`).join('')}<tr class="sum"><td>${t('Всего начислено', 'Барлығы есептелді')}</td><td>${M('gross', r.gross)}</td></tr></tbody>
+  <thead><tr><th>${t('Удержано', 'Ұсталды')}</th><th>${t('Сумма', 'Сома')}</th></tr></thead><tbody>${r.lines.filter(l => l.type === 'sub').map(l => `<tr><td>${nbsp(l.short)}${lawTag(l)}</td><td>${M(l.label, l.val, 1)}</td></tr>`).join('')}<tr class="sum"><td>${t('Всего удержано', 'Барлығы ұсталды')}</td><td>${M('ded', r.ded + r.debt, 1)}</td></tr></tbody></table>`;
+const vacRows = v => [
+  [t(`Начислено за ${v.months} мес.`, `${v.months} айда есептелгені`), v.earn],
+  [t(`Средний дневной заработок (${v.pd} раб. дн.)`, `Орташа күндік жалақы (${v.pd} жұм. күн)`), v.daily],
+  [t(`Отпускные с ${v.from} по ${v.to} (${v.wd} раб. дн.)`, `Демалыс ақысы, ${v.from} – ${v.to} (${v.wd} жұм. күн)`), v.pay],
+  [t('Пособие на оздоровление', 'Сауықтыруға жәрдемақы'), v.health],
+  [t('Всего к отпуску до удержаний', 'Демалысқа барлығы (ұсталымға дейін)'), v.total]];
+const vacTable = v => `<table class="pay"><tbody>${vacRows(v).map((x, i, a) => `<tr${i === a.length - 1 ? ' class="sum"' : ''}><td>${nbsp(x[0])}</td><td>${M('v' + i, x[1])}</td></tr>`).join('')}</tbody></table>`;
+const VAC_LAW = [
+  ['Средний дневной заработок = начисленная зарплата за 12 календарных месяцев до месяца отпуска (если работаете меньше, за отработанные месяцы) : рабочие дни этого периода по балансу пятидневки. Отпускные = средний дневной заработок × рабочие дни отпуска (Единые правила исчисления средней заработной платы № 908, п. 7–9; ТК, ст. 114).', 'Орташа күндік жалақы = демалыс айына дейінгі 12 күнтізбелік айда есептелген жалақы (аз жұмыс істесеңіз, жұмыс істеген айлар) : бес күндік баланс бойынша осы кезеңнің жұмыс күндері. Демалыс ақысы = орташа күндік жалақы × демалыстағы жұмыс күндері (Орташа жалақыны есептеудің бірыңғай қағидалары № 908, 7–9-тармақтар; ЕК, 114-бап).'],
+  ['Дни отпуска: не меньше 30 календарных. Для КГУ и КГКП это ТК, ст. 139, п. 10, для ПХВ отраслевое соглашение на 2026–2028 годы, п. 6.2. За вредные условия добавляются дни по приказу № 1053, разделы 43 и 44 (ТК, ст. 89): большинству врачей, среднему медперсоналу и аптеке 12, врачам и сёстрам реанимации, инсультного отделения, рентгена, кардиохирургам, проктологам и комбустиологам 18, УЗИ 16, психиатрии и нейрохирургии 30. При работе с ВИЧ 24 (соглашение, п. 5.15). Если у вас другое число, впишите его. Праздничные дни в отпуск не входят и продлевают его.', 'Демалыс күндері: кемінде 30 күнтізбелік күн. КММ мен КМҚК үшін бұл — ЕК, 139-бап, 10-тармақ, ШЖҚ үшін 2026–2028 жылдарға арналған салалық келісім, 6.2-тармақ. Зиянды жағдайлар үшін № 1053 бұйрықтың 43 және 44-бөлімдері бойынша күндер қосылады (ЕК, 89-бап): дәрігерлердің көпшілігіне, орта медперсонал мен дәріханаға 12, реанимация, инсульт бөлімшесі және рентген дәрігерлері мен мейіргерлеріне, кардиохирургтарға, проктологтар мен комбустиологтарға 18, УДЗ-ға 16, психиатрия мен нейрохирургияға 30. АИТВ-мен жұмыста 24 (келісім, 5.15-тармақ). Сізде басқа сан болса, соны жазыңыз. Мереке күндері демалысқа кірмейді және оны ұзартады.'],
+  ['Пособие на оздоровление: один должностной оклад раз в год при уходе в отпуск (ТК, ст. 139, п. 10). На ПХВ оно такое же (отраслевое соглашение, п. 5.9; приказ № ҚР ДСМ-213/2020, п. 4).', 'Сауықтыруға жәрдемақы: демалысқа шыққанда жылына бір рет бір лауазымдық айлықақы (ЕК, 139-бап, 10-тармақ). ШЖҚ-да да сондай (салалық келісім, 5.9-тармақ; № ҚР ДСМ-213/2020 бұйрық, 4-тармақ).']];
+const nameFields = () => fld('stOrg', t('Название организации', 'Ұйымның атауы'), txt('stOrg', t('КГП на ПХВ «Городская больница № 5»', '«№ 5 қалалық аурухана» ШЖҚ КМК'))) + fld('stDirector', t('Руководителю (кому)', 'Басшының аты-жөні'), txt('stDirector', t('Иванову И. И.', 'Иванов И. И.'))) + fld('stName', t('Ваше имя (от кого)', 'Сіздің аты-жөніңіз'), txt('stName', t('Ивановой А. Б.', 'Иванова А. Б.')));
+const docBtns = kind => btn(t('Скачать для Word', 'Word үшін жүктеу'), `data-act="word-${kind}"`) + btn(t('Распечатать или сохранить PDF', 'Басып шығару немесе PDF сақтау'), `data-act="print-${kind}"`, 'alt');
+
+// Сверка с листком: итог виден всем, причины расхождения — после оплаты
+function slipBox(r) {
+  const d = slipDiff(r), found = d != null && Math.abs(d) > SAME ? causes(A, slipSum(r)) : [], n = found.length;
+  let note = '';
+  if (d != null && Math.abs(d) <= SAME) note = `<div class="cmp ok" role="status"><b>${t('Листок совпадает с расчётом', 'Парақ есеппен сәйкес келеді')}</b></div>`;
+  else if (d != null) {
+    const sum = nbsp(fmt(Math.abs(d)));
+    note = `<div class="cmp" role="status"><b>${d > 0 ? t(`В листке на ${sum} меньше, чем в расчёте`, `Парақта есептен ${sum} кем`) : t(`В листке на ${sum} больше, чем в расчёте`, `Парақта есептен ${sum} артық`)}</b><p>${t('Это ещё не ошибка бухгалтерии. Сначала проверьте, что стаж, категория, ставка и доплаты в форме указаны верно.', 'Бұл әлі бухгалтерияның қатесі емес. Алдымен нысандағы өтіл, санат, мөлшерлеме және қосымша ақылардың дұрыс екенін тексеріңіз.')}</p>${
+      (n ? `<p>${n > 1 ? t('Сумма листка получается, если верно одно из этих условий:', 'Мына шарттардың бірі орындалса, парақтағы сома шығады:') : t('Сумма листка получается при таком условии:', 'Парақтағы сома мына шартта шығады:')}</p><ul class="why">${found.map(x => `<li>${nbsp(x)}</li>`).join('')}</ul>` : `<p>${t('Одной причины, которая даёт такую разницу, не нашлось. Сравните строки ниже со своим листком.', 'Мұндай айырма беретін бір себеп табылмады. Төмендегі жолдарды өз парағыңызбен салыстырыңыз.')}</p>`)}${A.org === 'gu' ? '' : `<p>${d > 0 ? t('Если ваша больница на ПХВ: платить ниже постановления № 1193 ей нельзя, так решено в отраслевом соглашении (п. 5.4). Заявление на него ссылается.', 'Ауруханаңыз ШЖҚ-да болса: ол № 1193 қаулыдан төмен төлей алмайды, салалық келісімде солай белгіленген (5.4-тармақ). Өтініш соған сілтеме жасайды.') : t('Больница на ПХВ может платить больше: у предприятия бывает свой повышающий коэффициент.', 'ШЖҚ-дағы аурухана көбірек төлей алады: кәсіпорынның өз арттыру коэффициенті болуы мүмкін.')}</p>`}</div>`;
+  }
+  return `<div class="slip">${fld('slip', t('Сколько начислено в вашем листке', 'Парағыңызда қанша есептелген'), money('slip'), t('Строка «Всего начислено», до удержаний', '«Барлығы есептелді» жолы, ұсталымға дейін'))}${note}</div>`;
+}
+// Сообщение об ошибке: ответы и суммы без имени и организации, перед отправкой его видно в WhatsApp
+const reportUrl = ok => {
+  const r = result(), out = [t('Проверка Тарификатора медика', 'Медик тарификаторын тексеру') + ' (' + t('больница', 'аурухана') + ')'];
+  if (r) {
+    ['pos', 'exp', 'cat', 'uch', 'place', 'org', 'month', 'sched', 'weekH', 'harm'].forEach(k => { if (L[k] && A[k] != null && !(k === 'cat' && POS[A.pos].nocat) && !(k === 'harm' && A.harm === '0')) out.push(title(k) + ': ' + L_(A, k)); });
+    out.push(t('Ставка: ', 'Мөлшерлеме: ') + ru(r.rate), t('Отработано: ', 'Жұмыс істелді: ') + ru(r.worked) + t(' из ', ' / ') + ru(r.normDays) + (r.hrs ? t(' ч', ' сағ') : t(' дн.', ' күн')));
+    [['nightHours', 'Ночные часы', 'Түнгі сағаттар'], ['holHours', 'Выходные и праздничные часы', 'Демалыс және мереке сағаттары'], ['overHours', 'Часы сверх нормы', 'Нормадан тыс сағаттар']].forEach(h => { if (pos0(A[h[0]])) out.push(t(h[1], h[2]) + ': ' + A[h[0]]); });
+    const ex = Object.keys(X).filter(k => has(A, k)).map(k => t(X[k][0][0], X[k][0][1])); if (ex.length) out.push(t('Отмечено: ', 'Белгіленген: ') + ex.join(', '));
+    out.push('', t('В расчёте начислено: ', 'Есепте есептелді: ') + fmt(r.gross) + t(', на руки: ', ', қолға: ') + fmt(r.net), t('В листке начислено: ', 'Парақта есептелді: ') + (slipSum(r) ? fmt(slipSum(r)) : '______'));
+  }
+  out.push('', ok ? t('Всё сошлось.', 'Бәрі сәйкес келді.') : t('Что не так: ', 'Не дұрыс емес: '));
+  return PAY_LINKS.wa + '?text=' + encodeURIComponent(out.join('\n'));
+};
+const reportCard = () => `<section class="card"><h2>${t('Сошлось с вашим листком?', 'Парағыңызбен сәйкес келді ме?')}</h2><p class="lead">${t('Впишите выше сумму «Всего начислено» из листка и нажмите кнопку. Откроется WhatsApp с готовым сообщением: в нём ваши ответы и суммы, без имени и больницы. Перед отправкой его можно поправить.', 'Жоғарыда парақтағы «Барлығы есептелді» сомасын жазып, түймені басыңыз. Дайын хабарламасы бар WhatsApp ашылады: онда жауаптарыңыз бен сомалар бар, аты-жөніңіз бен жұмыс орныңыз жоқ. Жіберер алдында түзетуге болады.')}</p><div class="btns">${ext(t('Всё сошлось', 'Бәрі сәйкес'), reportUrl(true), 'btn')}${ext(t('Есть ошибка', 'Қате бар'), reportUrl(false), 'btn alt')}</div></section>`;
+const resultHead = () => t(`Расчёт зарплаты за ${monthOf()}`, `${cap(monthOf())} үшін жалақы есебі`);
+const netRow = r => `<div class="top"><span>${t('К выплате на руки', 'Қолға берілетіні')}</span><b class="huge">${M('net', r.net)}</b></div>`;
+
+function viewResult() {
+  const r = result(), v = A.vac && calcVac(A, r);
+  return `<div class="ttl"><h1>${resultHead()}</h1><p>${t('Сравните каждую строку со своим расчётным листом.', 'Әр жолды өз есеп парағыңызбен салыстырыңыз.')}</p></div>
+  <section class="card">${netRow(r)}${slipBox(r)}${payTable(r)}
+    <p class="h base">${t('Оклад за ставку:', 'Бір мөлшерлеме айлықақысы:')} ${fmt(BDO)} × ${ru(r.coeff.toFixed(2))} × ${ru(r.mult.toFixed(2))}${A.place === 'rural' ? ' × 1,25' : ''} = ${M('base', r.base)}. ${r.hrs ? t(`Звено ${r.reg}-${r.step}, отработано ${ru(r.worked)} из ${ru(r.normDays)} часов.`, `${r.reg}-${r.step} буыны, ${ru(r.normDays)} сағаттың ${ru(r.worked)} сағаты жұмыс істелді.`) : t(`Звено ${r.reg}-${r.step}, отработано ${ru(r.worked)} из ${ru(r.normDays)} дней.`, `${r.reg}-${r.step} буыны, ${ru(r.normDays)} күннің ${ru(r.worked)} күні жұмыс істелді.`)}</p>
+    <div class="btns">${docBtns('slip')}</div></section>
+  ${reportCard()}
+  ${v ? `<section class="card"><h2>${t('Отпускные', 'Демалыс ақысы')}</h2>${vacTable(v)}<details class="adv" id="vlaw"><summary>${t('Как посчитаны отпускные', 'Демалыс ақысы қалай есептелді')}</summary>${VAC_LAW.map(x => `<p>${t(x[0], x[1])}</p>`).join('')}</details></section>` : ''}
+  <section class="card"><h2>${t('Заявление на перерасчёт', 'Қайта есептеуге өтініш')}</h2><p class="lead">${t('Нужно, если в вашем расчётном листе сумма меньше. Впишите имена или оставьте пустые строки и заполните их от руки.', 'Есеп парағыңыздағы сома аз болса қажет. Аты-жөндерді жазыңыз немесе бос қалдырып, қолмен толтырыңыз.')}</p>
+    <div class="g3">${nameFields()}</div><div class="btns">${docBtns('doc')}${link(t('Скопировать текст', 'Мәтінді көшіру'), 'data-act="copy"')}</div>${stDoc(r)}</section>
+  `;
+}
+
+// =========================================================================
+// ДОКУМЕНТЫ: одна модель для экрана, печати и Word
+// =========================================================================
+// На чём основана оплата: у ПХВ своя типовая система, которая берёт коэффициенты и доплаты постановления № 1193
+const basis = () => {
+  const p = t('постановлением Правительства Республики Казахстан от 31 декабря 2015 года №\u00a01193 «О системе оплаты труда гражданских служащих, работников организаций, содержащихся за счет средств государственного бюджета, работников казенных предприятий»', 'Қазақстан Республикасы Үкіметінің 2015 жылғы 31 желтоқсандағы №\u00a01193 «Азаматтық қызметшілерге, мемлекеттік бюджет қаражаты есебінен ұсталатын ұйымдардың қызметкерлеріне, қазыналық кәсіпорындардың қызметкерлеріне еңбекақы төлеу жүйесі туралы» қаулысымен');
+  const m = t('Типовой системой оплаты труда, утверждённой приказом Министра здравоохранения Республики Казахстан от 30 ноября 2020 года №\u00a0ҚР ДСМ-213/2020, которая применяет коэффициенты и доплаты', 'Қазақстан Республикасы Денсаулық сақтау министрінің 2020 жылғы 30 қарашадағы №\u00a0ҚР ДСМ-213/2020 бұйрығымен бекітілген үлгілік еңбекақы төлеу жүйесімен белгіленген, ол');
+  // Соглашение действует с 01.02.2026
+  const low = A.month === '2026-0' ? '' : t(` Отраслевым соглашением о социальном партнёрстве в сфере здравоохранения на 2026–2028 годы (пункт 5.4) установлено, что на таких предприятиях оклады, надбавки и доплаты не могут быть ниже размеров, установленных постановлением №\u00a01193. Соглашение распространяется на всех работодателей отрасли (пункт 2 статьи 154 Трудового кодекса Республики Казахстан).`, ` Денсаулық сақтау саласындағы әлеуметтік әріптестік туралы 2026–2028 жылдарға арналған салалық келісімде (5.4-тармақ) мұндай кәсіпорындарда айлықақылар, үстемеақылар мен қосымша ақылар №\u00a01193 қаулыда белгіленген мөлшерлерден төмен болмайтыны белгіленген. Келісім саладағы барлық жұмыс берушілерге қолданылады (Қазақстан Республикасы Еңбек кодексінің 154-бабының 2-тармағы).`);
+  if (A.org === 'gu') return t(`Порядок оплаты труда установлен ${p}.`, `Еңбекақы төлеу тәртібі ${p} белгіленген.`);
+  if (A.org === 'phv') return t(`Для предприятий на праве хозяйственного ведения порядок оплаты труда установлен ${m} постановления Правительства Республики Казахстан от 31 декабря 2015 года №\u00a01193.`, `Шаруашылық жүргізу құқығындағы кәсіпорындар үшін еңбекақы төлеу тәртібі ${m} Қазақстан Республикасы Үкіметінің 2015 жылғы 31 желтоқсандағы №\u00a01193 қаулысының коэффициенттері мен қосымша ақыларын қолданады.`) + low;
+  return t(`Порядок оплаты труда установлен ${p}, а для предприятий на праве хозяйственного ведения — ${m} этого постановления.`, `Еңбекақы төлеу тәртібі ${p}, ал шаруашылық жүргізу құқығындағы кәсіпорындар үшін ${m} осы қаулының коэффициенттері мен қосымша ақыларын қолданады.`) + low;
+};
+function stModel(r) {
+  const g = (v, n) => v.trim() || '_'.repeat(n);
+  const items = r.lines.filter(l => l.type === 'add').map(l => ['li', `${l.label}: ${money2(l.val)}${lawPar(l)}`]);
+  // Если вписана сумма из листка и она меньше расчёта, разница названа в заявлении
+  const less = slipDiff(r) > SAME ? [['p', t(`По расчётному листку за ${monthOf()} мне начислено ${money2(slipSum(r))}, это на ${money2(slipDiff(r))} меньше.`, `Есеп парағы бойынша (${monthOf()}) маған ${money2(slipSum(r))} есептелген, бұл ${money2(slipDiff(r))} кем.`)]] : [];
+  const kf = `${ru(r.coeff.toFixed(2))} × ${ru(r.mult.toFixed(2))}`, cat = POS[A.pos].nocat ? '' : L_(A, 'cat').toLowerCase();
+  // ПХВ вправе закрепить другие размеры доплат в своих документах, поэтому заявление просит на них указать
+  const own = A.org === 'gu' ? '' : t(' Если в организации применены другие размеры, прошу указать пункт положения об оплате труда или коллективного договора и размер поправочного коэффициента предприятия.', ' Егер ұйымда басқа мөлшерлер қолданылса, еңбекақы төлеу туралы ереженің немесе ұжымдық шарттың тармағын және кәсіпорынның түзету коэффициентінің мөлшерін көрсетуіңізді сұраймын.');
+  if (TRF_LANG === 'kk') return [
+    ['to', g(A.stOrg, 34)], ['to', `басшысы ${g(A.stDirector, 14)} мырзаға/ханымға`], ['to', `${g(A.stName, 26)} атынан`],
+    ['h', 'ӨТІНІШ'],
+    ['p', `Сізден бухгалтерияға ${monthOf()} үшін менің жалақымның есептелуін тексеруді және әр соманың негізін көрсетіп, жазбаша түсіндірме беруді тапсыруыңызды сұраймын (Қазақстан Республикасы Еңбек кодексінің 113-бабының 2-тармағы).`],
+    ['p', basis()],
+    ['p', `Менің деректерім бойынша (лауазымы: ${L_(A, 'pos').toLowerCase()}, ${r.reg}-${r.step} буыны, мамандық бойынша өтіл: ${L_(A, 'exp').toLowerCase()}${cat ? `, санаты: ${cat}` : ''}, мөлшерлеме ${ru(r.rate)}, базалық лауазымдық айлықақыға коэффициент ${kf}, ${r.hrs ? `кесте бойынша ${ru(r.normDays)} сағаттың ${ru(r.worked)} сағаты` : `${ru(r.normDays)} жұмыс күнінің ${ru(r.worked)} күні`} жұмыс істелді) есептелген сома мынадай болуға тиіс:`],
+    ...items,
+    ['p', `Барлығы есептелді: ${money2(r.gross)}. Міндетті ұсталымдарды (${money2(r.ded)}) ескере отырып, қолға берілетін сома ${money2(r.net)} құрайды.`], ...less,
+    ['p', `Егер сома кем есептелген болса, айырманы жалақының кезекті төлемі кезінде қосымша есептеуді сұраймын.${own}`],
+    ['sg', 'Күні: ______________', 'Қолы: ______________']];
+  return [
+    ['to', 'Руководителю ' + g(A.stOrg, 24)], ['to', g(A.stDirector, 34)], ['to', 'от ' + g(A.stName, 31)],
+    ['h', 'ЗАЯВЛЕНИЕ'],
+    ['p', `Прошу Вас поручить бухгалтерии проверить начисление моей заработной платы за ${monthOf()} и дать письменную расшифровку каждой суммы с указанием основания (пункт 2 статьи 113 Трудового кодекса Республики Казахстан).`],
+    ['p', basis()],
+    ['p', `По моим данным (должность: ${L_(A, 'pos').toLowerCase()}, звено ${r.reg}-${r.step}, стаж по специальности: ${L_(A, 'exp').toLowerCase()}${cat ? `, категория: ${cat}` : ''}, ставка ${ru(r.rate)}, коэффициент к базовому должностному окладу ${kf}, отработано ${ru(r.worked)} из ${ru(r.normDays)} ${r.hrs ? 'часов по графику' : 'рабочих дней'}) начисления должны составлять:`],
+    ...items,
+    ['p', `Итого начислено: ${money2(r.gross)}. С учётом обязательных удержаний (${money2(r.ded)}) сумма к выплате составляет ${money2(r.net)}.`], ...less,
+    ['p', `Если сумма занижена, прошу доначислить разницу в ближайшую выплату заработной платы.${own}`],
+    ['sg', 'Дата: ______________', 'Подпись: ______________']];
+}
+// Расчётный лист: начисления, удержания и, если отмечены, отпускные
+// Основание в документах: бухгалтерия видит, на какой пункт опирается каждая строка
+const lawPar = l => lawOf(l) ? ` (${lawOf(l)})` : '';
+function slipModel(r) {
+  const row = l => ['row', l.short + lawPar(l), money2(l.val)], v = A.vac && calcVac(A, r);
+  return [['h', t(`Расчёт заработной платы за ${monthOf()}`, `${cap(monthOf())} үшін жалақы есебі`)],
+    ...r.lines.filter(l => l.type === 'add').map(row), ['rowb', t('Всего начислено', 'Барлығы есептелді'), money2(r.gross)],
+    ...r.lines.filter(l => l.type === 'sub').map(row), ['rowb', t('Всего удержано', 'Барлығы ұсталды'), money2(r.ded + r.debt)], ['rowb', t('К выплате на руки', 'Қолға берілетіні'), money2(r.net)],
+    ...(v ? [['h', t('Отпускные', 'Демалыс ақысы')], ...vacRows(v).map((x, i, a) => [i === a.length - 1 ? 'rowb' : 'row', x[0], money2(x[1])])] : [])];
+}
+const docHtml = model => {
+  let out = '', rows = '';
+  const flush = () => { if (rows) out += `<table>${rows}</table>`; rows = ''; };
+  model.forEach(([k, a, b]) => {
+    if (k === 'row' || k === 'rowb') { rows += `<tr${k === 'rowb' ? ' class="sum"' : ''}><td>${esc(a)}</td><td>${esc(b)}</td></tr>`; return; }
+    flush();
+    out += k === 'h' ? `<h3>${esc(a)}</h3>` : k === 'sg' ? `<p class="sg"><span>${a}</span><span>${b}</span></p>` : `<p class="${k}">${k === 'li' ? '– ' : ''}${esc(a)}</p>`;
+  });
+  flush();
+  return `<div class="doc">${out}</div>`;
+};
+const stDoc = r => docHtml(stModel(r));
+const stText = r => stModel(r).map(([k, a, b]) => k === 'li' ? '– ' + a : k === 'h' ? '\n' + a + '\n' : k === 'sg' ? '\n' + a + '          ' + b : a).join('\n');
+
+// Файл .docx без библиотек: один документ в zip-архиве без сжатия
+function docx(model) {
+  const x = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const run = (s, b) => `<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>${b ? '<w:b/>' : ''}<w:sz w:val="28"/><w:szCs w:val="28"/><w:lang w:val="${t('ru-RU', 'kk-KZ')}"/></w:rPr><w:t xml:space="preserve">${x(s)}</w:t></w:r>`;
+  const para = (ppr, r) => `<w:p><w:pPr>${ppr}</w:pPr>${r}</w:p>`;
+  const cell = (w, s, b, right, line) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${line ? '<w:tcBorders><w:bottom w:val="single" w:sz="4" w:space="0" w:color="999999"/></w:tcBorders>' : ''}</w:tcPr>${para(`<w:spacing w:before="60" w:after="60"/>${right ? '<w:jc w:val="right"/>' : ''}`, run(s, b))}</w:tc>`;
+  const table = (rows, w, line) => `<w:tbl><w:tblPr><w:tblW w:w="9354" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="${w}"/><w:gridCol w:w="${9354 - w}"/></w:tblGrid>${rows.map(([k, a, b]) => `<w:tr>${cell(w, a, k === 'rowb', 0, line)}${cell(9354 - w, b, k === 'rowb', 1, line)}</w:tr>`).join('')}</w:tbl>`;
+  let body = '', rows = [];
+  const flush = () => { if (rows.length) body += table(rows, 6600, 1); rows = []; };
+  model.forEach(m => {
+    const [k, a, b] = m;
+    if (k === 'row' || k === 'rowb') { rows.push(m); return; }
+    flush();
+    body += k === 'to' ? para('<w:spacing w:after="0"/><w:ind w:left="4536"/>', run(a)) :
+      k === 'h' ? para('<w:keepNext/><w:spacing w:before="480" w:after="240"/><w:jc w:val="center"/>', run(a, 1)) :
+      k === 'li' ? para('<w:spacing w:after="40"/><w:ind w:left="567" w:hanging="283"/>', run('– ' + a)) :
+      k === 'sg' ? para('<w:spacing w:before="360"/>', '') + table([['', a, b]], 4677) :
+      para('<w:spacing w:before="120" w:after="120"/><w:ind w:firstLine="709"/><w:jc w:val="both"/>', run(a));
+  });
+  flush(); body += '<w:p/>';
+  const H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  return zip([
+    ['[Content_Types].xml', H + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+    ['_rels/.rels', H + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/document.xml', H + `<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="851" w:bottom="1134" w:left="1701" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>`]]);
+}
+function zip(files) {
+  const T = new Uint32Array(256).map((_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+  const crc = b => { let c = 0xFFFFFFFF; for (const v of b) c = T[(c ^ v) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const le = (...p) => p.flatMap(([v, n]) => Array.from({ length: n }, (_, i) => (v >>> (8 * i)) & 255));
+  const enc = new TextEncoder(), out = [], dir = []; let at = 0;
+  for (const [name, text] of files) {
+    const n = enc.encode(name), d = enc.encode(text), c = crc(d), core = [[20, 2], [0x0800, 2], [0, 2], [0, 2], [0x21, 2], [c, 4], [d.length, 4], [d.length, 4], [n.length, 2], [0, 2]];
+    const head = new Uint8Array([...le([0x04034b50, 4], ...core), ...n]);
+    dir.push(new Uint8Array([...le([0x02014b50, 4], [20, 2], ...core, [0, 2], [0, 2], [0, 2], [0, 4], [at, 4]), ...n]));
+    out.push(head, d); at += head.length + d.length;
+  }
+  const size = dir.reduce((s, d) => s + d.length, 0);
+  return new Blob([...out, ...dir, new Uint8Array(le([0x06054b50, 4], [0, 2], [0, 2], [files.length, 2], [files.length, 2], [size, 4], [at, 4], [0, 2]))], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+
+// =========================================================================
+// СТРАНИЦА: шаги, события, сохранение файлов
+// =========================================================================
+const root = document.getElementById('app'), tip = document.getElementById('toast'), html = document.documentElement;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let shown = '', seen = {}, tipTimer;
+
+// Сообщение внизу экрана; act — необязательная кнопка [надпись, действие]
+function toast(text, act) {
+  tip.textContent = text; clearTimeout(tipTimer);
+  if (act) { const b = document.createElement('button'); b.type = 'button'; b.textContent = act[0]; b.onclick = () => { tip.classList.remove('on'); act[1](); }; tip.appendChild(b); }
+  tip.classList.add('on'); tipTimer = setTimeout(() => tip.classList.remove('on'), act ? 9000 : 5000);
+}
+
+// Шаг берётся из адреса: #/form, #/result, #/pay. Итоги видны всем, строки и документы — после проверки кода.
+const asked = () => (/^#\/(form|result)$/.exec(location.hash) || [])[1] || 'form';
+function current() {
+  const p = asked(), full = !missing().length;
+  return p === 'result' && full ? 'result' : 'form';
+}
+
+// Обновляет страницу, не трогая то, что не изменилось: поле, в котором пишут, остаётся на месте
+function patch(a, b) {
+  const x = Array.from(a.childNodes), y = Array.from(b.childNodes);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const o = x[i], n = y[i];
+    if (!n) { o.remove(); continue; }
+    if (!o) { a.appendChild(n); continue; }
+    if (o.nodeType !== n.nodeType || o.nodeName !== n.nodeName || (o.id || '') !== (n.id || '')) { a.replaceChild(n, o); continue; }
+    if (o.nodeType !== 1) { if (o.data !== n.data) o.data = n.data; continue; }
+    Array.from(o.attributes).forEach(t => { if (!n.hasAttribute(t.name) && !(t.name === 'open' && o.nodeName === 'DETAILS')) o.removeAttribute(t.name); });
+    Array.from(n.attributes).forEach(t => { if (o.getAttribute(t.name) !== t.value) o.setAttribute(t.name, t.value); });
+    const v = n.nodeName === 'SELECT' ? n.value : '';
+    patch(o, n);
+    if (o.nodeName === 'INPUT') {
+      if (o.type === 'checkbox') o.checked = n.checked;
+      else if (o.value !== n.value) {
+        const c = o === document.activeElement && o.type === 'text' ? o.selectionStart - (o.value.length - n.value.length > 0 ? o.value.length - n.value.length : 0) : null;
+        o.value = n.value; if (c != null) o.setSelectionRange(Math.max(0, c), Math.max(0, c));
+      }
+    } else if (o.nodeName === 'SELECT') o.value = v;
+  }
+}
+
+function render() {
+  keep();
+  const cur = current(), moved = cur !== shown, f = document.activeElement, fid = f && root.contains(f) ? f.id : '';
+  html.classList.toggle('big', UI.big);
+  const page = document.createElement('div');
+  page.innerHTML = `${bar()}${header()}<main class="in"><div class="grid"><div class="col" id="v-${cur}">${{ form: viewForm, result: viewResult }[cur]()}</div>${side(cur)}</div>${faq()}</main>${footer()}`;
+  patch(root, page);
+  if (fid && document.activeElement !== f) { const n = document.getElementById(fid); if (n) n.focus({ preventScroll: true }); }
+  // Изменившиеся суммы коротко подсвечиваются
+  const now = {};
+  root.querySelectorAll('[data-m]').forEach(m => { const k = m.dataset.m; now[k] = m.textContent; if (!moved && seen[k] && seen[k] !== now[k]) m.classList.add('chg'); });
+  seen = now;
+  if (moved) {
+    const first = !shown; shown = cur;
+    if (!first) { window.scrollTo(0, 0); const h = root.querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  }
+}
+function go(step) { if (location.hash !== '#/' + step) location.hash = '#/' + step; else render(); if (step === shown) window.scrollTo(0, 0); }
+function to(id, focus) {
+  const n = document.getElementById(id); if (!n) return;
+  n.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: focus ? 'center' : 'start' });
+  if (focus) n.focus({ preventScroll: true });
+}
+
+function set(k, v) {
+  if (k === 'month') { setMonth(A, v); return; }
+  // Вместе с должностью и отделением подставляются вредность и длина недели. Свой выбор вредности не меняется
+  if (k === 'pos') { const h = (POS[A.pos] || {}).harm || '0'; A.pos = v; if (A.harm === '0' || A.harm === h) A.harm = POS[v].harm || '0'; A.weekH = weekLaw(A); A.vWd = ''; return; }
+  if (k === 'harm') { A.harm = v; A.weekH = weekLaw(A); A.vWd = ''; return; }
+  if (k === 'sched') { A.sched = v; A.full = true; A.workedDays = ''; return; }
+  if (k === 'workedDays') { A.full = String(v).trim() !== '' && numOf(v) === normOf(A); A.workedDays = v; return; }
+  A[k] = v;
+  // Другая дата или число месяцев: рабочие дни снова берутся из календаря
+  if (k === 'vStart') { A.vPd = ''; A.vWd = ''; }
+  if (k === 'vLen') A.vWd = '';
+  if (k === 'vMonths') A.vPd = '';
+}
+root.addEventListener('change', e => {
+  const n = e.target, k = n.dataset.k; if (!k) return;
+  if (n.type === 'checkbox') set(k, n.checked);
+  else if (n.tagName === 'SELECT' || n.type === 'date') set(k, n.value);
+  else return;
+  render();
+});
+root.addEventListener('input', e => {
+  const n = e.target, k = n.dataset.k;
+  if (!k || n.type !== 'text') return;
+  set(k, n.inputMode === 'decimal' ? n.value.replace(/[^\d.,]/g, '') : n.value); render();
+});
+
+
+function setLang(lang) {
+  TRF_LANG = lang === 'kk' || lang === 'kz' ? 'kk' : 'ru';
+  trfStore('trm_lang', TRF_LANG); html.lang = TRF_LANG;
+  document.title = t('Тарификатор медика — зарплата в больнице', 'Медик тарификаторы — ауруханадағы жалақы');
+  seen = {}; render();
+}
+
+// Печать в отдельной рамке, чтобы на бумагу попал только документ
+const DOC_CSS = 'body{font:14pt/1.4 "Times New Roman",serif;margin:0;color:#000}@page{margin:2cm 1.5cm 2cm 3cm}.to{margin:0 0 0 45%}h3{text-align:center;font-size:14pt;margin:24pt 0 12pt}.p{text-indent:1.25cm;text-align:justify;margin:6pt 0}.li{margin:2pt 0 2pt 1cm}.sg{display:flex;justify-content:space-between;margin-top:30pt}table{width:100%;border-collapse:collapse;font-size:12pt}td{border-bottom:1px solid #999;padding:5pt 0}td:last-child{text-align:right;white-space:nowrap;padding-left:12pt}.sum td{font-weight:bold}';
+function printDoc(model, name) {
+  const old = document.getElementById('print'); if (old) old.remove();
+  const f = document.createElement('iframe'); f.id = 'print'; f.title = name; f.style.cssText = 'position:fixed;width:0;height:0;border:0;visibility:hidden';
+  document.body.appendChild(f);
+  f.contentDocument.write(`<!DOCTYPE html><html lang="${TRF_LANG}"><meta charset="utf-8"><title>${name}</title><style>${DOC_CSS}</style>${docHtml(model)}`); f.contentDocument.close();
+  setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); }, 200);
+}
+function save(model, name) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(docx(model)); a.download = name + '.docx';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  toast(t('Файл скачан: ', 'Файл жүктелді: ') + name + '.docx');
+}
+const slipName = () => t('Расчётный лист', 'Есеп парағы'), docName = () => t('Заявление на перерасчёт', 'Қайта есептеуге өтініш');
+function copyText(text) {
+  const ok = () => toast(t('Текст заявления скопирован', 'Өтініш мәтіні көшірілді'));
+  const old = () => {
+    const a = document.createElement('textarea'); a.value = text; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select();
+    let done = false; try { done = document.execCommand('copy'); } catch (e) {}
+    a.remove(); if (done) ok(); else toast(t('Не получилось скопировать. Скачайте заявление для Word.', 'Көшіру мүмкін болмады. Өтінішті Word үшін жүктеп алыңыз.'));
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, old); else old();
+}
+
+const firstBad = () => { UI.err = true; render(); const n = root.querySelector('.g6 [aria-invalid="true"]'); if (n) to(n.id, true); };
+const ACT = {
+  big: () => { UI.big = !UI.big; render(); },
+  submit: () => missing().length ? firstBad() : go('result'),
+  clear: () => { const old = A; A = blank(); UI.err = false; render(); toast(t('Форма очищена', 'Форма тазаланды'), [t('Вернуть', 'Қайтару'), () => { A = old; render(); }]); },
+  vown: () => { A.vSync = false; render(); to('vAvg', true); },
+  vsync: () => { A.vSync = true; render(); },
+  'word-slip': () => save(slipModel(result()), slipName()),
+  'word-doc': () => save(stModel(result()), docName()),
+  'print-slip': () => printDoc(slipModel(result()), slipName()),
+  'print-doc': () => printDoc(stModel(result()), docName()),
+  copy: () => copyText(stText(result()))
+};
+root.addEventListener('click', e => {
+  const b = e.target.closest('[data-go],[data-act],[data-step],[data-to],[data-lang]'); if (!b) return;
+  const d = b.dataset;
+  if (d.step) { const [k, s] = d.step.split(':'); set(k, String(Math.max(0, Math.round((numOf(val(k)) + Number(s)) * 100) / 100))); render(); }
+  else if (d.lang) setLang(d.lang);
+  else if (d.to) to(d.to);
+  else if (d.go) go(d.go);
+  else ACT[d.act]();
+});
+window.addEventListener('hashchange', () => { if (/^#\/|^$/.test(location.hash)) render(); });
+
+window.addEventListener('DOMContentLoaded', () => {
+  const m = /[?&]lang=(kk|kz|ru)(?![A-Za-z])/i.exec(location.search);
+  load();
+  setLang(m ? m[1].toLowerCase() : trfStore('trm_lang'));
+});
+</script>
+
+</body>
+</html>
